@@ -498,8 +498,10 @@
 - **AR:** كل بطاقة تُقرأ من ملف data/courses.json. البطاقات الحالية أمثلة: الأسماء والوصف من الملف التعريفي، أما التاريخ والمكان فغير معلنين.
   **EN:** Every card is read from data/courses.json. The current cards are examples: names and descriptions come from the company profile, while dates and places are not announced.
 
-- **AR:** مثال للعرض، وليس تسجيلاً مفتوحاً. زر التسجيل في البطاقات التجريبية يفتح نموذج التواصل ولا يحجز مقعداً.
-  **EN:** These are examples, not open registration. On example cards the registration button opens the contact form and does not reserve a seat.
+- **AR:** البطاقات أمثلة إلى أن يُعلن التاريخ والمكان. زر «سجّل» يفتح نموذج تسجيل البرامج في نافذة جديدة، ولا يؤكد مقعداً بتاريخ بعينه.
+  **EN:** The cards are examples until a date and place are announced. Register opens the Programs Registration Form in a new tab. It does not reserve a seat for a specific date.
+- **AR:** سجّل في برنامج
+  **EN:** Register for a program
 
 - **AR:** محاور الدليل والبرامج الرائدة في صفحة الخدمات
   **EN:** Catalogue pillars and flagship programs on the services page
@@ -821,7 +823,7 @@
   **date EN:** [يحتاج تأكيد / NEEDS INFO]
 - **place AR:** [يحتاج تأكيد / NEEDS INFO]
   **place EN:** [يحتاج تأكيد / NEEDS INFO]
-- **registerUrl:** 
+- **registration_url:** https://docs.google.com/forms/d/e/1FAIpQLSc6wz5qsPcbROKQ4hYcHjliRAFYQXdZxeuDvpbtY_o7bwwkTg/viewform 
 
 #### example-clinical-leadership-accelerator
 
@@ -839,7 +841,7 @@
   **date EN:** [يحتاج تأكيد / NEEDS INFO]
 - **place AR:** [يحتاج تأكيد / NEEDS INFO]
   **place EN:** [يحتاج تأكيد / NEEDS INFO]
-- **registerUrl:** 
+- **registration_url:** https://docs.google.com/forms/d/e/1FAIpQLSc6wz5qsPcbROKQ4hYcHjliRAFYQXdZxeuDvpbtY_o7bwwkTg/viewform 
 
 #### example-crucial-conversations
 
@@ -857,7 +859,7 @@
   **date EN:** [يحتاج تأكيد / NEEDS INFO]
 - **place AR:** [يحتاج تأكيد / NEEDS INFO]
   **place EN:** [يحتاج تأكيد / NEEDS INFO]
-- **registerUrl:** 
+- **registration_url:** https://docs.google.com/forms/d/e/1FAIpQLSc6wz5qsPcbROKQ4hYcHjliRAFYQXdZxeuDvpbtY_o7bwwkTg/viewform 
 
 #### example-ai-fluency
 
@@ -875,7 +877,7 @@
   **date EN:** [يحتاج تأكيد / NEEDS INFO]
 - **place AR:** [يحتاج تأكيد / NEEDS INFO]
   **place EN:** [يحتاج تأكيد / NEEDS INFO]
-- **registerUrl:** 
+- **registration_url:** https://docs.google.com/forms/d/e/1FAIpQLSc6wz5qsPcbROKQ4hYcHjliRAFYQXdZxeuDvpbtY_o7bwwkTg/viewform 
 
 ### الأعمال — data/work.json
 

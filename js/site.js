@@ -3,6 +3,7 @@
 
   var KEY = "gh-lang";
   var PLACEHOLDER = "[يحتاج تأكيد / NEEDS INFO]";
+  var PROGRAM_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSc6wz5qsPcbROKQ4hYcHjliRAFYQXdZxeuDvpbtY_o7bwwkTg/viewform";
 
   function currentLang() {
     return document.documentElement.lang === "en" ? "en" : "ar";
@@ -200,19 +201,11 @@
       }
       card.appendChild(body);
       var link = el("a", "btn btn-primary");
-      var external = !item.example && safeUrl(item.registerUrl);
-      if (external) {
-        link.href = external;
-        if (/^https:\/\//i.test(external)) {
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-        }
-      } else {
-        link.href = "contact.html?type=training&item=" + encodeURIComponent(textOf(item.title) || item.id || "");
-      }
-      setText(link, item.example
-        ? (currentLang() === "en" ? "Request registration — example" : "اطلب التسجيل — مثال")
-        : (currentLang() === "en" ? "Register" : "سجّل"));
+      var custom = safeUrl(item.registration_url || "");
+      link.href = (custom && /^https:\/\//i.test(custom)) ? custom : PROGRAM_FORM;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      setText(link, currentLang() === "en" ? "Register" : "سجّل");
       card.appendChild(link);
       grid.appendChild(card);
     });

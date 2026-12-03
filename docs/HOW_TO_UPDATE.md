@@ -35,14 +35,15 @@
   },
   "date": { "ar": "12 مايو 2027", "en": "12 May 2027" },
   "place": { "ar": "دبي", "en": "Dubai" },
-  "registerUrl": ""
+  "registration_url": "https://docs.google.com/forms/d/e/1FAIpQLSc6wz5qsPcbROKQ4hYcHjliRAFYQXdZxeuDvpbtY_o7bwwkTg/viewform"
 }
 ```
 
 - `id` كلمة إنجليزية قصيرة بلا مسافات، مثل `ecg-may-2027`. لا تكرروا معرفاً موجوداً.
-- إذا لم يُحدد التاريخ أو المكان بعد، اكتبوا في الخانتين: `[يحتاج تأكيد / NEEDS INFO]` واجعلوا `"example": true` حتى لا يبدو التسجيل مفتوحاً.
-- اتركوا `registerUrl` فارغاً `""` ليذهب زر التسجيل إلى نموذج التواصل.
-- عندما يصبح لديكم رابط تسجيل حقيقي، ضعوا الرابط كاملاً الذي يبدأ بـ `https://` واجعلوا `"example": false`. عندها يصبح الزر «سجّل» ويفتح ذلك الرابط.
+- إذا لم يُحدد التاريخ أو المكان بعد، اكتبوا في الخانتين: `[يحتاج تأكيد / NEEDS INFO]` واجعلوا `"example": true`. الشارة «مثال» تبقى، وزر «سجّل» يبقى ظاهراً.
+- `registration_url` اختياري. إن تركتموه فارغاً `""`، أو حذفتم السطر، يفتح الزر نموذج التسجيل العام: [Programs Registration Form](https://docs.google.com/forms/d/e/1FAIpQLSc6wz5qsPcbROKQ4hYcHjliRAFYQXdZxeuDvpbtY_o7bwwkTg/viewform).
+- إذا كانت لدورة رابطها الخاص، ضعوا ذلك الرابط كاملاً ابتداءً من `https://`. الزر يفتح الرابط في نافذة جديدة.
+- طلب العرض والاستشارة يبقى في نموذج التواصل، وليس في نموذج التسجيل.
 
 البطاقات التجريبية الحالية مبنية على أسماء من الملف التعريفي. لا تحذفوها إلا إذا قررتم ذلك. يمكنكم تركها أو استبدالها.
 
@@ -121,9 +122,10 @@ After saving, wait a minute and refresh. A missing comma hides every card.
 5. Replace the text. Set `"example": false` only when the course is real and the date is announced.
 
 - `id` is a short English slug with no spaces, and it must be unique.
-- If the date or place is unknown, write `[يحتاج تأكيد / NEEDS INFO]` in both fields and keep `"example": true`.
-- Leave `registerUrl` as `""` to send the button to the contact form.
-- When you have a real registration link, paste the full `https://` address and set `"example": false`. The button then says “Register” and opens that link.
+- If the date or place is unknown, write `[يحتاج تأكيد / NEEDS INFO]` in both fields and keep `"example": true`. The example badge stays, and the Register button stays visible.
+- `registration_url` is optional. Leave it as `""`, or omit it, and Register opens the shared form: [Programs Registration Form](https://docs.google.com/forms/d/e/1FAIpQLSc6wz5qsPcbROKQ4hYcHjliRAFYQXdZxeuDvpbtY_o7bwwkTg/viewform).
+- If one course has its own link, paste the full `https://` address. The button opens that link in a new tab.
+- Proposal and consultancy requests stay on the contact form, not on the registration form.
 
 ## Add an episode
 
