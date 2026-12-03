@@ -1,0 +1,144 @@
+[
+  {
+    "id": "example-ecg-masterclass",
+    "example": true,
+    "title": {
+      "ar": "ECG Masterclass — دورة تخطيط القلب",
+      "en": "ECG Masterclass"
+    },
+    "summary": {
+      "ar": "مذكورة في الملف التعريفي ضمن الدورات التخصصية للفرق السريرية. هذه البطاقة مثال للشكل فقط، وليست موعداً مفتوحاً للتسجيل.",
+      "en": "Listed in the company profile among specialized courses for clinical teams. This card is a layout example, not an open registration date."
+    },
+    "audience": {
+      "ar": "الفرق السريرية — كما ورد عنوان القسم في الملف",
+      "en": "Clinical teams — as the profile section is titled"
+    },
+    "topics": {
+      "ar": [
+        "تدريب عملي لمدة يومين",
+        "11 ساعة CME/CPD معتمدة من هيئة الصحة بدبي، حسب الملف التعريفي"
+      ],
+      "en": [
+        "2-day practical training",
+        "11 DHA-accredited CME/CPD hours, as stated in the company profile"
+      ]
+    },
+    "date": {
+      "ar": "[يحتاج تأكيد / NEEDS INFO]",
+      "en": "[يحتاج تأكيد / NEEDS INFO]"
+    },
+    "place": {
+      "ar": "[يحتاج تأكيد / NEEDS INFO]",
+      "en": "[يحتاج تأكيد / NEEDS INFO]"
+    },
+    "registerUrl": ""
+  },
+  {
+    "id": "example-clinical-leadership-accelerator",
+    "example": true,
+    "title": {
+      "ar": "Clinical Leadership Accelerator — مسرّع القيادة السريرية",
+      "en": "Clinical Leadership Accelerator"
+    },
+    "summary": {
+      "ar": "برنامج تنفيذي مذكور في الملف التعريفي. الجمهور أدق من ذلك، والتاريخ، والمكان غير مذكورة. البطاقة مثال.",
+      "en": "An executive program named in the company profile. A more specific audience, the date, and the place are not stated. This card is an example."
+    },
+    "audience": {
+      "ar": "[يحتاج تأكيد / NEEDS INFO]",
+      "en": "[يحتاج تأكيد / NEEDS INFO]"
+    },
+    "topics": {
+      "ar": [
+        "برنامج تنفيذي لمدة يومين",
+        "15 ساعة، حسب الملف التعريفي"
+      ],
+      "en": [
+        "2-day executive program",
+        "15 hours, as stated in the company profile"
+      ]
+    },
+    "date": {
+      "ar": "[يحتاج تأكيد / NEEDS INFO]",
+      "en": "[يحتاج تأكيد / NEEDS INFO]"
+    },
+    "place": {
+      "ar": "[يحتاج تأكيد / NEEDS INFO]",
+      "en": "[يحتاج تأكيد / NEEDS INFO]"
+    },
+    "registerUrl": ""
+  },
+  {
+    "id": "example-crucial-conversations",
+    "example": true,
+    "title": {
+      "ar": "Communication Skills and Crucial Conversations",
+      "en": "Communication Skills and Crucial Conversations"
+    },
+    "summary": {
+      "ar": "دورة مذكورة في الملف التعريفي بوصفها تعلماً حياً مبنياً على سيناريوهات. البطاقة مثال.",
+      "en": "Named in the company profile as live, scenario-based learning. This card is an example."
+    },
+    "audience": {
+      "ar": "[يحتاج تأكيد / NEEDS INFO]",
+      "en": "[يحتاج تأكيد / NEEDS INFO]"
+    },
+    "topics": {
+      "ar": [
+        "تعلم حي مبني على سيناريوهات",
+        "مهارات التواصل والمحادثات الحاسمة"
+      ],
+      "en": [
+        "Live, scenario-based learning",
+        "Communication skills and crucial conversations"
+      ]
+    },
+    "date": {
+      "ar": "[يحتاج تأكيد / NEEDS INFO]",
+      "en": "[يحتاج تأكيد / NEEDS INFO]"
+    },
+    "place": {
+      "ar": "[يحتاج تأكيد / NEEDS INFO]",
+      "en": "[يحتاج تأكيد / NEEDS INFO]"
+    },
+    "registerUrl": ""
+  },
+  {
+    "id": "example-ai-fluency",
+    "example": true,
+    "title": {
+      "ar": "AI Fluency for Every Employee",
+      "en": "AI Fluency for Every Employee"
+    },
+    "summary": {
+      "ar": "من البرامج الرائدة في دليل 2026 داخل الملف التعريفي. المستويات الإرشادية لكامبريدج تحتاج تأكيداً من كامبريدج، كما يذكر الملف. البطاقة مثال.",
+      "en": "One of the flagship programs in the 2026 catalogue inside the company profile. Indicative Cambridge levels are to be confirmed with Cambridge, as the profile says. This card is an example."
+    },
+    "audience": {
+      "ar": "لكل موظف — كما في اسم البرنامج",
+      "en": "Every employee — as the program name states"
+    },
+    "topics": {
+      "ar": [
+        "مستوى Foundation في الدليل",
+        "12 ساعة إرشادية · يومان",
+        "المستوى الإرشادي لكامبريدج يحتاج تأكيداً من كامبريدج"
+      ],
+      "en": [
+        "Foundation level in the catalogue",
+        "12 guided hours · 2 days",
+        "The indicative Cambridge level is to be confirmed with Cambridge"
+      ]
+    },
+    "date": {
+      "ar": "[يحتاج تأكيد / NEEDS INFO]",
+      "en": "[يحتاج تأكيد / NEEDS INFO]"
+    },
+    "place": {
+      "ar": "[يحتاج تأكيد / NEEDS INFO]",
+      "en": "[يحتاج تأكيد / NEEDS INFO]"
+    },
+    "registerUrl": ""
+  }
+]

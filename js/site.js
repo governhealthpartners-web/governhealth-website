@@ -1,0 +1,399 @@
+(function () {
+  "use strict";
+
+  var KEY = "gh-lang";
+  var PLACEHOLDER = "[يحتاج تأكيد / NEEDS INFO]";
+
+  function currentLang() {
+    return document.documentElement.lang === "en" ? "en" : "ar";
+  }
+
+  function textOf(obj) {
+    if (!obj) return "";
+    if (typeof obj === "string") return obj;
+    var lang = currentLang();
+    return obj[lang] || obj.ar || obj.en || "";
+  }
+
+  function setText(el, value) {
+    el.textContent = "";
+    var str = value == null ? "" : String(value);
+    var idx = str.indexOf(PLACEHOLDER);
+    if (idx === -1) {
+      el.textContent = str;
+      return;
+    }
+    if (idx > 0) el.appendChild(document.createTextNode(str.slice(0, idx)));
+    var mark = document.createElement("span");
+    mark.className = "needs-info";
+    mark.dir = "ltr";
+    mark.textContent = PLACEHOLDER;
+    el.appendChild(mark);
+    var rest = str.slice(idx + PLACEHOLDER.length);
+    if (rest) el.appendChild(document.createTextNode(rest));
+  }
+
+  function applyLang(lang) {
+    var isEn = lang === "en";
+    document.documentElement.lang = isEn ? "en" : "ar";
+    document.documentElement.dir = isEn ? "ltr" : "rtl";
+    var attr = isEn ? "data-en" : "data-ar";
+    document.querySelectorAll("[" + attr + "]").forEach(function (el) {
+      var value = el.getAttribute(attr);
+      if (value == null) return;
+      if (el.hasAttribute("data-html")) el.innerHTML = value;
+      else setText(el, value);
+    });
+    document.querySelectorAll("[data-ar-placeholder]").forEach(function (el) {
+      el.placeholder = el.getAttribute(isEn ? "data-en-placeholder" : "data-ar-placeholder") || "";
+    });
+    document.querySelectorAll("[data-ar-aria]").forEach(function (el) {
+      el.setAttribute("aria-label", el.getAttribute(isEn ? "data-en-aria" : "data-ar-aria") || "");
+    });
+    document.querySelectorAll("[data-ar-alt]").forEach(function (el) {
+      el.alt = el.getAttribute(isEn ? "data-en-alt" : "data-ar-alt") || "";
+    });
+    var body = document.body;
+    if (body && body.dataset.titleAr) {
+      document.title = isEn ? body.dataset.titleEn : body.dataset.titleAr;
+    }
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta && body && body.dataset.descAr) {
+      meta.setAttribute("content", isEn ? body.dataset.descEn : body.dataset.descAr);
+    }
+    var ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.setAttribute("content", isEn ? "en_US" : "ar_AE");
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      var on = btn.getAttribute("data-set-lang") === (isEn ? "en" : "ar");
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    try { localStorage.setItem(KEY, isEn ? "en" : "ar"); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("gh-langchange"));
+  }
+
+  function initLang() {
+    var stored = "ar";
+    try { stored = localStorage.getItem(KEY) || "ar"; } catch (e) {}
+    if (stored !== "en" && stored !== "ar") stored = "ar";
+    applyLang(stored);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyLang(btn.getAttribute("data-set-lang"));
+        var nav = document.getElementById("site-nav");
+        var toggle = document.querySelector(".nav-toggle");
+        if (nav && nav.classList.contains("is-open") && window.matchMedia("(max-width: 1100px)").matches) {
+          toggle.focus();
+        }
+      });
+    });
+  }
+
+  function initNav() {
+    var toggle = document.querySelector(".nav-toggle");
+    var nav = document.getElementById("site-nav");
+    if (!toggle || !nav) return;
+    function close() {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+    function open() {
+      nav.classList.add("is-open");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+    toggle.addEventListener("click", function () {
+      if (nav.classList.contains("is-open")) close();
+      else open();
+    });
+    nav.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        if (window.matchMedia("(max-width: 1100px)").matches) close();
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") close();
+    });
+    document.addEventListener("click", function (event) {
+      if (!nav.classList.contains("is-open")) return;
+      if (nav.contains(event.target) || toggle.contains(event.target)) return;
+      close();
+    });
+  }
+
+  function safeUrl(url) {
+    if (!url || typeof url !== "string") return "";
+    var value = url.trim();
+    if (/^https:\/\/[^\s]+$/i.test(value)) return value;
+    if (/^mailto:[^\s]+$/i.test(value)) return value;
+    if (/^(index|services|courses|work|podcast|about|contact|thanks)\.html([?#][^\s]*)?$/.test(value)) return value;
+    return "";
+  }
+
+  function safeImg(src) {
+    if (!src || typeof src !== "string") return "";
+    if (/^assets\/[A-Za-z0-9_./-]+$/.test(src)) return src;
+    if (/^https:\/\/[^\s]+$/i.test(src)) return src;
+    return "";
+  }
+
+  function el(tag, className) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    return node;
+  }
+
+  function badge(example) {
+    if (!example) return null;
+    var b = el("span", "badge");
+    setText(b, currentLang() === "en" ? "EXAMPLE" : "مثال");
+    return b;
+  }
+
+  function renderCourses(host, items) {
+    host.textContent = "";
+    if (!items.length) {
+      var empty = el("p", "empty");
+      setText(empty, currentLang() === "en" ? "No courses in the data file yet." : "لا توجد دورات في ملف البيانات بعد.");
+      host.appendChild(empty);
+      return;
+    }
+    var grid = el("div", "course-grid");
+    items.forEach(function (item) {
+      var card = el("article", "card course-card");
+      var body = el("div");
+      var b = badge(item.example);
+      if (b) body.appendChild(b);
+      var h = el("h3");
+      setText(h, textOf(item.title));
+      body.appendChild(h);
+      if (item.summary) {
+        var summary = el("p");
+        setText(summary, textOf(item.summary));
+        body.appendChild(summary);
+      }
+      var meta = el("ul", "meta-row");
+      [
+        [currentLang() === "en" ? "Audience" : "الجمهور", textOf(item.audience)],
+        [currentLang() === "en" ? "Date" : "التاريخ", textOf(item.date)],
+        [currentLang() === "en" ? "Place" : "المكان", textOf(item.place)]
+      ].forEach(function (pair) {
+        var li = el("li");
+        var strong = el("b");
+        strong.textContent = pair[0] + ": ";
+        li.appendChild(strong);
+        var span = el("span");
+        setText(span, pair[1]);
+        li.appendChild(span);
+        meta.appendChild(li);
+      });
+      body.appendChild(meta);
+      var topics = textOf(item.topics);
+      if (Array.isArray(item.topics)) topics = item.topics;
+      var list = item.topics && (item.topics[currentLang()] || item.topics.ar);
+      if (Array.isArray(list) && list.length) {
+        var ul = el("ul", "topics");
+        list.forEach(function (topic) {
+          var li = el("li");
+          setText(li, topic);
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+      }
+      card.appendChild(body);
+      var link = el("a", "btn btn-primary");
+      var external = !item.example && safeUrl(item.registerUrl);
+      if (external) {
+        link.href = external;
+        if (/^https:\/\//i.test(external)) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+      } else {
+        link.href = "contact.html?type=training&item=" + encodeURIComponent(textOf(item.title) || item.id || "");
+      }
+      setText(link, item.example
+        ? (currentLang() === "en" ? "Request registration — example" : "اطلب التسجيل — مثال")
+        : (currentLang() === "en" ? "Register" : "سجّل"));
+      card.appendChild(link);
+      grid.appendChild(card);
+    });
+    host.appendChild(grid);
+  }
+
+  function renderWork(host, items) {
+    host.textContent = "";
+    if (!items.length) {
+      var empty = el("p", "empty");
+      setText(empty, currentLang() === "en" ? "No work items in the data file yet." : "لا توجد أعمال في ملف البيانات بعد.");
+      host.appendChild(empty);
+      return;
+    }
+    var grid = el("div", "work-grid");
+    items.forEach(function (item) {
+      var card = el("article", "card work-card");
+      var img = el("img");
+      img.src = safeImg(item.image) || "assets/placeholders/work-training.svg";
+      img.alt = textOf(item.imageAlt);
+      card.appendChild(img);
+      var body = el("div", "card-body");
+      var b = badge(item.example);
+      if (b) body.appendChild(b);
+      var h = el("h3");
+      setText(h, textOf(item.title));
+      body.appendChild(h);
+      var label = el("p", "role-label");
+      setText(label, currentLang() === "en" ? "GovernHealth’s role" : "دور GovernHealth");
+      body.appendChild(label);
+      var role = el("p");
+      setText(role, textOf(item.role));
+      body.appendChild(role);
+      if (item.note) {
+        var note = el("p", "meta");
+        setText(note, textOf(item.note));
+        body.appendChild(note);
+      }
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+    host.appendChild(grid);
+  }
+
+  function renderEpisodes(host, items) {
+    host.textContent = "";
+    if (!items.length) {
+      var empty = el("p", "empty");
+      setText(empty, currentLang() === "en" ? "No episodes in the data file yet." : "لا توجد حلقات في ملف البيانات بعد.");
+      host.appendChild(empty);
+      return;
+    }
+    var grid = el("div", "episode-grid");
+    items.forEach(function (item) {
+      var card = el("article", "card episode-card");
+      var img = el("img");
+      img.src = safeImg(item.image) || "assets/placeholders/episode.svg";
+      img.alt = textOf(item.imageAlt);
+      card.appendChild(img);
+      var body = el("div", "card-body");
+      var b = badge(item.example);
+      if (b) body.appendChild(b);
+      var h = el("h3");
+      setText(h, textOf(item.title));
+      body.appendChild(h);
+      var guest = el("p");
+      var guestLabel = currentLang() === "en" ? "Guest: " : "الضيف: ";
+      guest.appendChild(document.createTextNode(guestLabel));
+      var guestValue = el("span");
+      setText(guestValue, textOf(item.guest));
+      guest.appendChild(guestValue);
+      body.appendChild(guest);
+      var desc = el("p");
+      setText(desc, textOf(item.description));
+      body.appendChild(desc);
+      var watch = safeUrl(item.watchUrl);
+      if (watch && !item.example) {
+        var a = el("a", "btn btn-accent");
+        a.href = watch;
+        if (/^https:\/\//i.test(watch)) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        setText(a, currentLang() === "en" ? "Watch" : "شاهد الحلقة");
+        body.appendChild(a);
+      } else {
+        var pending = el("p");
+        var wlabel = el("b");
+        wlabel.textContent = currentLang() === "en" ? "Watch link: " : "رابط المشاهدة: ";
+        pending.appendChild(wlabel);
+        var mark = el("span");
+        setText(mark, textOf(item.watchLabel) || PLACEHOLDER);
+        pending.appendChild(mark);
+        body.appendChild(pending);
+      }
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+    host.appendChild(grid);
+  }
+
+  var cache = {};
+
+  function load(file) {
+    if (cache[file]) return Promise.resolve(cache[file]);
+    return fetch(file, { headers: { "Accept": "application/json" } })
+      .then(function (res) {
+        if (!res.ok) throw new Error(file);
+        return res.json();
+      })
+      .then(function (data) {
+        cache[file] = Array.isArray(data) ? data : [];
+        return cache[file];
+      });
+  }
+
+  function renderHost(host) {
+    var kind = host.getAttribute("data-render");
+    var limit = host.getAttribute("data-limit");
+    var file = kind === "courses" ? "data/courses.json" : kind === "work" ? "data/work.json" : "data/episodes.json";
+    load(file).then(function (items) {
+      var slice = limit ? items.slice(0, Number(limit)) : items;
+      if (kind === "courses") renderCourses(host, slice);
+      else if (kind === "work") renderWork(host, slice);
+      else renderEpisodes(host, slice);
+    }).catch(function () {
+      host.textContent = "";
+      var p = el("p", "notice");
+      setText(p, currentLang() === "en"
+        ? "The data file could not be loaded. " + PLACEHOLDER
+        : "تعذّر تحميل ملف البيانات. " + PLACEHOLDER);
+      host.appendChild(p);
+    });
+  }
+
+  function initData() {
+    var hosts = document.querySelectorAll("[data-render]");
+    if (!hosts.length) return;
+    function run() { hosts.forEach(renderHost); }
+    run();
+    document.addEventListener("gh-langchange", run);
+  }
+
+  function initContact() {
+    var form = document.getElementById("request-form");
+    if (!form) return;
+    var params = new URLSearchParams(window.location.search);
+    var type = params.get("type");
+    var select = form.querySelector('[name="request_type"]');
+    if (type && select && select.querySelector('option[value="' + type.replace(/"/g, "") + '"]')) {
+      select.value = type;
+    }
+    var item = params.get("item");
+    var message = form.querySelector('[name="message"]');
+    if (item && message && !message.value) {
+      var line = currentLang() === "en"
+        ? "Regarding: " + item + "\n"
+        : "بخصوص: " + item + "\n";
+      message.value = line;
+    }
+    var fallback = document.getElementById("mailto-fallback");
+    if (fallback) {
+      fallback.addEventListener("click", function () {
+        var data = new FormData(form);
+        var labels = currentLang() === "en"
+          ? ["Name", "Organization", "Email", "Phone", "Request type", "Message"]
+          : ["الاسم", "الجهة", "البريد", "الهاتف", "نوع الطلب", "الرسالة"];
+        var keys = ["name", "organization", "email", "phone", "request_type", "message"];
+        var body = keys.map(function (key, i) {
+          return labels[i] + ": " + (data.get(key) || "");
+        }).join("\n");
+        var subject = currentLang() === "en"
+          ? "Training / consultancy request — GovernHealth Partners"
+          : "طلب تدريب أو استشارة — GovernHealth Partners";
+        window.location.href = "mailto:governhealthpartners@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      });
+    }
+  }
+
+  initLang();
+  initNav();
+  initData();
+  initContact();
+})();
