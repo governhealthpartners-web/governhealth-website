@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://governhealthpartners-web.github.io/governhealth-website/sitemap.xml
