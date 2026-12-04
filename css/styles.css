@@ -786,7 +786,7 @@ textarea { min-height: 140px; resize: vertical; }
   .card-grid.five .card:nth-child(5) { grid-column: auto; }
   .steps { grid-template-columns: 1fr 1fr; }
   .hero-grid, .podcast-layout, .contact-grid, .split, .footer-grid, .svc-hero { grid-template-columns: 1fr; }
-  .doc-grid, .svc-grid { grid-template-columns: 1fr 1fr; }
+  .doc-grid, .svc-grid, .accred-grid { grid-template-columns: 1fr 1fr; }
   .course-card, .episode-card { grid-template-columns: 1fr; }
   .cta-band .inner { flex-direction: column; align-items: flex-start; }
 }
@@ -900,6 +900,12 @@ body.has-ticker .site-header { top: 42px; }
 .price-xl span { display: block; font-size: .95rem; font-weight: 700; color: var(--bronze-300); }
 .badge-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
 .badge-row img { height: 58px; width: auto; background: #fff; border-radius: 12px; border: 1px solid var(--line); }
+.hero-badges { margin-top: 12px; }
+.hero-badges img { height: 48px; box-shadow: 0 8px 18px rgba(0,0,0,.18); }
+.accred-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.accred-grid figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 10px 12px; display: grid; justify-items: center; align-content: center; min-height: 150px; box-shadow: 0 16px 36px rgba(16,40,31,.08); }
+.accred-grid img { height: 74px; width: auto; max-width: 100%; }
+.accred-grid figcaption { margin-top: 8px; font-weight: 700; font-size: .88rem; text-align: center; color: var(--green-900); }
 .legal-note { font-size: .95rem; }
 .legal-note.on-light { color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
 .site-footer .legal-note { color: #e7dccc; margin: 0 0 16px; }
