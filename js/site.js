@@ -649,11 +649,23 @@
       }
     } catch (e) {}
     var close = bar.querySelector(".announce-close");
-    if (!close) return;
-    close.addEventListener("click", function () {
-      bar.remove();
-      try { localStorage.setItem("gh-announce-mentor", "off"); } catch (e) {}
-    });
+    if (close) {
+      close.addEventListener("click", function () {
+        bar.remove();
+        try { localStorage.setItem("gh-announce-mentor", "off"); } catch (e) {}
+      });
+    }
+    var rot = bar.querySelector("[data-rotate]");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!rot || reduce) return;
+    var lines = rot.querySelectorAll("span");
+    if (lines.length < 2) return;
+    var i = 0;
+    setInterval(function () {
+      lines[i].hidden = true;
+      i = (i + 1) % lines.length;
+      lines[i].hidden = false;
+    }, 4200);
   }
 
   initLang();
