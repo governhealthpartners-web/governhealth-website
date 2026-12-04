@@ -639,6 +639,23 @@
     syncLabels();
   }
 
+  function initAnnounce() {
+    var bar = document.querySelector(".announce");
+    if (!bar) return;
+    try {
+      if (localStorage.getItem("gh-announce-mentor") === "off") {
+        bar.remove();
+        return;
+      }
+    } catch (e) {}
+    var close = bar.querySelector(".announce-close");
+    if (!close) return;
+    close.addEventListener("click", function () {
+      bar.remove();
+      try { localStorage.setItem("gh-announce-mentor", "off"); } catch (e) {}
+    });
+  }
+
   initLang();
   initNav();
   initData();
@@ -648,4 +665,5 @@
   initTabs();
   initMotion();
   initGallery();
+  initAnnounce();
 })();
