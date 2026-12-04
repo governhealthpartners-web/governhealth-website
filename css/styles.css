@@ -1100,6 +1100,14 @@ html[lang="en"] .reach-card b { font-family: var(--font-display-en); font-weight
 .site-footer .reach-grid { margin: 8px 0 28px; }
 .place-note { color: var(--muted); margin-top: 14px; }
 .expert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (min-width: 801px) {
+  .expert-grid > .expert-card:first-child:not(.expert-featured),
+  .expert-grid > .expert-featured ~ .expert-card:last-child {
+    grid-column: 1 / -1;
+    width: calc((100% - 16px) / 2);
+    justify-self: center;
+  }
+}
 .expert-card { display: grid; gap: 8px; align-content: start; }
 .expert-featured {
   grid-column: 1 / -1;
