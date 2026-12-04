@@ -846,15 +846,20 @@ textarea { min-height: 140px; resize: vertical; }
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: var(--gold);
-  color: var(--espresso);
+  background: #25D366;
+  color: #fff;
   display: grid;
   place-items: center;
-  box-shadow: 0 12px 28px rgba(28, 22, 20, 0.28);
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.42);
   text-decoration: none;
+  animation: wa-pulse 2.4s ease-in-out infinite;
 }
-.wa-float:hover { background: #a88470; color: var(--espresso); }
+.wa-float:hover { background: #1ebe5a; color: #fff; }
 .wa-float svg { width: 28px; height: 28px; display: block; }
+@keyframes wa-pulse {
+  0%, 100% { box-shadow: 0 8px 22px rgba(37, 211, 102, 0.42); }
+  50% { box-shadow: 0 8px 22px rgba(37, 211, 102, 0.42), 0 0 0 8px rgba(37, 211, 102, 0.18); }
+}
 .empty {
   padding: 18px;
   border: 1px dashed var(--line);
