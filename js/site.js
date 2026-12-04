@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  document.documentElement.classList.add("js");
 
   var KEY = "gh-lang";
   var PLACEHOLDER = "[يحتاج تأكيد / NEEDS INFO]";
@@ -75,8 +76,8 @@
 
   function updateWaLinks() {
     var msg = currentLang() === "en"
-      ? "Hello, I would like to check my eligibility for a Cambridge professional Master's or Doctorate based on my work experience (RPL). There is no studying."
-      : "مرحباً، أود التحقق من أهليتي لمؤهل مهني من كامبريدج (ماجستير أو دكتوراه مهنية) عبر تقييم خبرتي العملية، من دون دراسة.";
+      ? "Hello, I would like to check my eligibility for a Cambridge professional Bachelor's, Master's or Doctorate based on my work experience (RPL). There is no studying."
+      : "مرحباً، أود التحقق من أهليتي لمؤهل مهني من كامبريدج (بكالوريوس أو ماجستير أو دكتوراه مهنية) عبر تقييم خبرتي العملية، من دون دراسة.";
     var href = "https://wa.me/971563888097?text=" + encodeURIComponent(msg);
     document.querySelectorAll("[data-wa-rpl]").forEach(function (a) { a.href = href; });
   }
@@ -394,8 +395,52 @@
     }
   }
 
+  function initMotion() {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    document.querySelectorAll(".reveal").forEach(function (el) {
+      if (reduce || !("IntersectionObserver" in window)) {
+        el.classList.add("is-in");
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      io.observe(el);
+    });
+    if (!reduce) {
+      var layers = document.querySelectorAll("[data-parallax]");
+      if (layers.length) {
+        window.addEventListener("scroll", function () {
+          var y = window.scrollY || 0;
+          layers.forEach(function (layer) {
+            var speed = Number(layer.getAttribute("data-parallax")) || 12;
+            layer.style.transform = "translate3d(0," + (y * speed / 80) + "px,0)";
+          });
+        }, { passive: true });
+      }
+    }
+    if (!reduce && fine) {
+      document.querySelectorAll(".tilt-card").forEach(function (card) {
+        card.addEventListener("mousemove", function (event) {
+          var r = card.getBoundingClientRect();
+          var px = (event.clientX - r.left) / r.width - 0.5;
+          var py = (event.clientY - r.top) / r.height - 0.5;
+          card.style.transform = "rotateX(" + (-py * 6) + "deg) rotateY(" + (px * 8) + "deg) translateY(-2px)";
+        });
+        card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+      });
+    }
+  }
+
   initLang();
   initNav();
   initData();
   initContact();
+  initMotion();
 })();
