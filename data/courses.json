@@ -7,8 +7,8 @@
       "en": "ECG Masterclass"
     },
     "summary": {
-      "ar": "مذكورة في الملف التعريفي ضمن الدورات التخصصية للفرق السريرية. هذه البطاقة مثال للشكل فقط، وليست موعداً مفتوحاً للتسجيل.",
-      "en": "Listed in the company profile among specialized courses for clinical teams. This card is a layout example, not an open registration date."
+      "ar": "دورة تخصصية في تخطيط القلب للفرق السريرية، مذكورة في الملف التعريفي.",
+      "en": "A specialized ECG course for clinical teams, named in the company profile."
     },
     "audience": {
       "ar": "الفرق السريرية — كما ورد عنوان القسم في الملف",
@@ -16,21 +16,13 @@
     },
     "topics": {
       "ar": [
-        "تدريب عملي لمدة يومين",
-        "11 ساعة CME/CPD معتمدة من هيئة الصحة بدبي، حسب الملف التعريفي"
+        "تدريب عملي في تخطيط القلب",
+        "تعليم مستمر معتمد من هيئة الصحة بدبي، حسب الملف التعريفي"
       ],
       "en": [
-        "2-day practical training",
-        "11 DHA-accredited CME/CPD hours, as stated in the company profile"
+        "Practical ECG training",
+        "DHA-accredited continuing education, as stated in the company profile"
       ]
-    },
-    "date": {
-      "ar": "[يحتاج تأكيد / NEEDS INFO]",
-      "en": "[يحتاج تأكيد / NEEDS INFO]"
-    },
-    "place": {
-      "ar": "[يحتاج تأكيد / NEEDS INFO]",
-      "en": "[يحتاج تأكيد / NEEDS INFO]"
     },
     "registration_url": "https://docs.google.com/forms/d/1rzq42H8cZC4evw84bb1HfDOmO1MHjzbCMQwfYsQpe8g/viewform"
   },
@@ -42,8 +34,8 @@
       "en": "Clinical Leadership Accelerator"
     },
     "summary": {
-      "ar": "برنامج تنفيذي مذكور في الملف التعريفي. الجمهور أدق من ذلك، والتاريخ، والمكان غير مذكورة. البطاقة مثال.",
-      "en": "An executive program named in the company profile. A more specific audience, the date, and the place are not stated. This card is an example."
+      "ar": "برنامج تنفيذي في القيادة السريرية، مذكور في الملف التعريفي.",
+      "en": "An executive clinical-leadership programme named in the company profile."
     },
     "audience": {
       "ar": "[يحتاج تأكيد / NEEDS INFO]",
@@ -51,21 +43,11 @@
     },
     "topics": {
       "ar": [
-        "برنامج تنفيذي لمدة يومين",
-        "15 ساعة، حسب الملف التعريفي"
+        "قيادة سريرية للمسؤولين عن المناوبة ومديري الوحدات والمعلمين والقيادات الناشئة"
       ],
       "en": [
-        "2-day executive program",
-        "15 hours, as stated in the company profile"
+        "Clinical leadership for charge nurses, unit managers, educators and emerging leaders"
       ]
-    },
-    "date": {
-      "ar": "[يحتاج تأكيد / NEEDS INFO]",
-      "en": "[يحتاج تأكيد / NEEDS INFO]"
-    },
-    "place": {
-      "ar": "[يحتاج تأكيد / NEEDS INFO]",
-      "en": "[يحتاج تأكيد / NEEDS INFO]"
     },
     "registration_url": "https://docs.google.com/forms/d/1rzq42H8cZC4evw84bb1HfDOmO1MHjzbCMQwfYsQpe8g/viewform"
   },
@@ -77,8 +59,8 @@
       "en": "Communication Skills and Crucial Conversations"
     },
     "summary": {
-      "ar": "دورة مذكورة في الملف التعريفي بوصفها تعلماً حياً مبنياً على سيناريوهات. البطاقة مثال.",
-      "en": "Named in the company profile as live, scenario-based learning. This card is an example."
+      "ar": "دورة مذكورة في الملف التعريفي بوصفها تعلماً حياً مبنياً على سيناريوهات.",
+      "en": "Named in the company profile as live, scenario-based learning."
     },
     "audience": {
       "ar": "[يحتاج تأكيد / NEEDS INFO]",
@@ -94,14 +76,6 @@
         "Communication skills and crucial conversations"
       ]
     },
-    "date": {
-      "ar": "[يحتاج تأكيد / NEEDS INFO]",
-      "en": "[يحتاج تأكيد / NEEDS INFO]"
-    },
-    "place": {
-      "ar": "[يحتاج تأكيد / NEEDS INFO]",
-      "en": "[يحتاج تأكيد / NEEDS INFO]"
-    },
     "registration_url": "https://docs.google.com/forms/d/1rzq42H8cZC4evw84bb1HfDOmO1MHjzbCMQwfYsQpe8g/viewform"
   },
   {
@@ -112,8 +86,8 @@
       "en": "AI Fluency for Every Employee"
     },
     "summary": {
-      "ar": "من البرامج الرائدة في دليل 2026 داخل الملف التعريفي. المستويات الإرشادية لكامبريدج تحتاج تأكيداً من كامبريدج، كما يذكر الملف. البطاقة مثال.",
-      "en": "One of the flagship programs in the 2026 catalogue inside the company profile. Indicative Cambridge levels are to be confirmed with Cambridge, as the profile says. This card is an example."
+      "ar": "من البرامج الرائدة في دليل 2026 داخل الملف التعريفي. المستويات الإرشادية لكامبريدج تحتاج تأكيداً من كامبريدج، كما يذكر الملف.",
+      "en": "One of the flagship programs in the 2026 catalogue inside the company profile. Indicative Cambridge levels are to be confirmed with Cambridge, as the profile says."
     },
     "audience": {
       "ar": "لكل موظف — كما في اسم البرنامج",
@@ -121,23 +95,13 @@
     },
     "topics": {
       "ar": [
-        "مستوى Foundation في الدليل",
-        "12 ساعة إرشادية · يومان",
+        "طلاقة في استخدام الذكاء الاصطناعي للموظفين",
         "المستوى الإرشادي لكامبريدج يحتاج تأكيداً من كامبريدج"
       ],
       "en": [
-        "Foundation level in the catalogue",
-        "12 guided hours · 2 days",
+        "AI fluency for employees",
         "The indicative Cambridge level is to be confirmed with Cambridge"
       ]
-    },
-    "date": {
-      "ar": "[يحتاج تأكيد / NEEDS INFO]",
-      "en": "[يحتاج تأكيد / NEEDS INFO]"
-    },
-    "place": {
-      "ar": "[يحتاج تأكيد / NEEDS INFO]",
-      "en": "[يحتاج تأكيد / NEEDS INFO]"
     },
     "registration_url": "https://docs.google.com/forms/d/1rzq42H8cZC4evw84bb1HfDOmO1MHjzbCMQwfYsQpe8g/viewform"
   }

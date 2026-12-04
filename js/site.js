@@ -225,9 +225,7 @@
       }
       var meta = el("ul", "meta-row");
       [
-        [currentLang() === "en" ? "Audience" : "الجمهور", textOf(item.audience)],
-        [currentLang() === "en" ? "Date" : "التاريخ", textOf(item.date)],
-        [currentLang() === "en" ? "Place" : "المكان", textOf(item.place)]
+        [currentLang() === "en" ? "Audience" : "الجمهور", textOf(item.audience)]
       ].forEach(function (pair) {
         var li = el("li");
         var strong = el("b");
@@ -259,7 +257,7 @@
       link.rel = "noopener noreferrer";
       var training = link.href.indexOf("1rzq42H8") !== -1;
       setText(link, training
-        ? (currentLang() === "en" ? "Register for training" : "سجّل في التدريب")
+        ? (currentLang() === "en" ? "Register your interest" : "سجّل اهتمامك")
         : (currentLang() === "en" ? "Register" : "سجّل"));
       card.appendChild(link);
       grid.appendChild(card);
