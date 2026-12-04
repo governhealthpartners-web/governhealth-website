@@ -123,6 +123,87 @@ p:last-child { margin-bottom: 0; }
   width: min(1440px, calc(100% - 24px));
 }
 
+.announce {
+  position: relative;
+  background: var(--espresso);
+  color: #fbf7f1;
+  z-index: 50;
+}
+.announce-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  min-height: 44px;
+  padding: 8px 46px;
+  text-align: center;
+}
+.announce p { margin: 0; }
+.announce a { color: inherit; }
+.announce-cta {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--espresso);
+  text-decoration: none;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.announce-close {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fbf7f1;
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.upcoming-feature { border: 1px solid var(--gold); background: #fffdf9; }
+.upcoming-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.upcoming-tags .mark-uae,
+.tag-soon,
+.tag-seats { margin: 0; }
+.tag-soon,
+.tag-seats {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--gold-deep);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+.upcoming-when { margin: 0; color: var(--gold-deep); font-weight: 700; }
+.upcoming-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.upcoming-grid .upcoming-feature { grid-column: 1 / -1; }
+.upcoming-card h3 { margin: 8px 0 6px; font-size: 1.2rem; }
+.date-badge {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--espresso);
+  color: #fbf7f1;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+.announce-rotator { min-height: 1.4em; }
+@media (max-width: 800px) {
+  .upcoming-grid { grid-template-columns: 1fr; }
+  .announce-inner { justify-content: flex-start; text-align: start; }
+}
 .site-header {
   position: sticky;
   top: 0;
