@@ -1017,6 +1017,14 @@ body.has-ticker .site-header { top: 42px; }
 .legal-note { font-size: .95rem; }
 .legal-note.on-light { color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
 .site-footer .legal-note { color: #e7dccc; margin: 0 0 16px; }
+.footer-legal { padding-top: 10px; padding-bottom: 8px; }
+.footer-legal .legal-note {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #cbbba8;
+  overflow-wrap: anywhere;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .ticker-track { animation: ticker 38s linear infinite; }
