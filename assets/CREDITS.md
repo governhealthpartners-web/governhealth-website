@@ -1,11 +1,5 @@
 # Image credits
 
-## Home hero
+The home hero is an original gold-and-beige composition drawn for this site (certificate card, seal, cap and line pattern). It does not use a stock photograph.
 
-- File: `assets/hero-clinicians.jpg`
-- Subject: doctors and nurses in a hospital
-- Photographer: RDNE Stock project
-- Source: Pexels, photo 6129507
-- Page: https://www.pexels.com/photo/6129507/
-- License: Pexels License, https://www.pexels.com/license/ (free to use, no attribution required)
-- Downloaded: December 2026
+A Pexels clinicians photograph (RDNE Stock project, photo 6129507) was tried and then removed at the owner’s request.
