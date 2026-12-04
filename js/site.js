@@ -5,6 +5,7 @@
   var KEY = "gh-lang";
   var PLACEHOLDER = "[يحتاج تأكيد / NEEDS INFO]";
   var PROGRAM_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSc6wz5qsPcbROKQ4hYcHjliRAFYQXdZxeuDvpbtY_o7bwwkTg/viewform";
+  var TRAINING_FORM = "https://docs.google.com/forms/d/1rzq42H8cZC4evw84bb1HfDOmO1MHjzbCMQwfYsQpe8g/viewform";
 
   function currentLang() {
     return document.documentElement.lang === "en" ? "en" : "ar";
@@ -74,17 +75,53 @@
     document.dispatchEvent(new CustomEvent("gh-langchange"));
   }
 
+  function waMessages() {
+    var en = currentLang() === "en";
+    return {
+      rpl: en
+        ? "Hello, I would like to ask about a Cambridge professional Bachelor's, Master's or Doctorate based on my work experience (RPL). There is no studying, and payment is arranged directly with the team."
+        : "مرحباً، أود السؤال عن مؤهل مهني من كامبريدج (بكالوريوس أو ماجستير أو دكتوراه مهنية) عبر تقييم خبرتي العملية، من دون دراسة. والدفع يُرتَّب مباشرة مع الفريق.",
+      training: en
+        ? "Hello, I would like to ask about a GovernHealth training. I am a client in the GCC."
+        : "مرحباً، أود السؤال عن تدريب من GovernHealth. أنا عميل في دول مجلس التعاون.",
+      consulting: en
+        ? "Hello, I would like to ask about healthcare consulting and governance for an organisation in the GCC."
+        : "مرحباً، أود السؤال عن استشارات الحوكمة الصحية لجهة في دول مجلس التعاون.",
+      ohs: en
+        ? "Hello, I would like to ask about occupational health and safety."
+        : "مرحباً، أود السؤال عن السلامة والصحة المهنية.",
+      digital: en
+        ? "Hello, I would like to ask about AI and digital training."
+        : "مرحباً، أود السؤال عن تدريب الذكاء الاصطناعي والحلول الرقمية.",
+      events: en
+        ? "Hello, I would like to ask about a healthcare event."
+        : "مرحباً، أود السؤال عن فعالية صحية.",
+      podcast: en
+        ? "Hello, I would like to book an episode on the Future Pulse podcast (نبض المستقبل)."
+        : "مرحباً، أود حجز حلقة في بودكاست نبض المستقبل.",
+      speaker: en
+        ? "Hello, I would like to ask about joining as a speaker or trainer."
+        : "مرحباً، أود السؤال عن الانضمام كمتحدث أو مدرب.",
+      partnership: en
+        ? "Hello, I would like to discuss a partnership or a corporate inquiry."
+        : "مرحباً، أود الحديث عن شراكة أو استفسار مؤسسي.",
+      general: en
+        ? "Hello, I would like to speak with GovernHealth Partners."
+        : "مرحباً، أود التواصل مع GovernHealth Partners."
+    };
+  }
+
   function updateWaLinks() {
-    var msg = currentLang() === "en"
-      ? "Hello, I would like to check my eligibility for a Cambridge professional Bachelor's, Master's or Doctorate based on my work experience (RPL). There is no studying."
-      : "مرحباً، أود التحقق من أهليتي لمؤهل مهني من كامبريدج (بكالوريوس أو ماجستير أو دكتوراه مهنية) عبر تقييم خبرتي العملية، من دون دراسة.";
-    var href = "https://wa.me/971563888097?text=" + encodeURIComponent(msg);
-    document.querySelectorAll("[data-wa-rpl]").forEach(function (a) { a.href = href; });
-    var guest = currentLang() === "en"
-      ? "Hello, I would like to book an episode on the Future Pulse podcast (نبض المستقبل)."
-      : "مرحباً، أود حجز حلقة في بودكاست نبض المستقبل.";
-    var guestHref = "https://wa.me/971563888097?text=" + encodeURIComponent(guest);
-    document.querySelectorAll("[data-wa-podcast]").forEach(function (a) { a.href = guestHref; });
+    var messages = waMessages();
+    function apply(nodes, key) {
+      var href = "https://wa.me/971563888097?text=" + encodeURIComponent(messages[key] || messages.general);
+      nodes.forEach(function (a) { a.href = href; });
+    }
+    apply(document.querySelectorAll("[data-wa-rpl]"), "rpl");
+    apply(document.querySelectorAll("[data-wa-podcast]"), "podcast");
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      apply([a], a.getAttribute("data-wa") || "general");
+    });
   }
 
   function initLang() {
@@ -97,7 +134,7 @@
         applyLang(btn.getAttribute("data-set-lang"));
         var nav = document.getElementById("site-nav");
         var toggle = document.querySelector(".nav-toggle");
-        if (nav && nav.classList.contains("is-open") && window.matchMedia("(max-width: 1100px)").matches) {
+        if (nav && nav.classList.contains("is-open") && window.matchMedia("(max-width: 1280px)").matches) {
           toggle.focus();
         }
       });
@@ -220,7 +257,10 @@
       link.href = (custom && /^https:\/\//i.test(custom)) ? custom : PROGRAM_FORM;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      setText(link, currentLang() === "en" ? "Register" : "سجّل");
+      var training = link.href.indexOf("1rzq42H8") !== -1;
+      setText(link, training
+        ? (currentLang() === "en" ? "Register for training" : "سجّل في التدريب")
+        : (currentLang() === "en" ? "Register" : "سجّل"));
       card.appendChild(link);
       grid.appendChild(card);
     });
@@ -461,10 +501,86 @@
     });
   }
 
+  function initSlider() {
+    var root = document.querySelector("[data-slider]");
+    if (!root) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll(".slide"));
+    var dots = root.querySelector(".slider-dots");
+    if (!slides.length || !dots) return;
+    var index = 0;
+    var timer = null;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function show(next) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        var on = i === index;
+        slide.classList.toggle("is-active", on);
+        slide.setAttribute("aria-hidden", on ? "false" : "true");
+      });
+      Array.prototype.forEach.call(dots.querySelectorAll("button"), function (button, i) {
+        button.setAttribute("aria-current", i === index ? "true" : "false");
+      });
+    }
+    slides.forEach(function (_, i) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", String(i + 1));
+      button.addEventListener("click", function () { show(i); restart(); });
+      dots.appendChild(button);
+    });
+    var prev = root.querySelector("[data-prev]");
+    var next = root.querySelector("[data-next]");
+    if (prev) prev.addEventListener("click", function () { show(index - 1); restart(); });
+    if (next) next.addEventListener("click", function () { show(index + 1); restart(); });
+    function restart() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+      if (!reduce) timer = window.setInterval(function () { show(index + 1); }, 5000);
+    }
+    root.addEventListener("mouseenter", function () { if (timer) window.clearInterval(timer); });
+    root.addEventListener("mouseleave", restart);
+    root.addEventListener("focusin", function () { if (timer) window.clearInterval(timer); });
+    root.addEventListener("focusout", restart);
+    var startX = 0;
+    root.addEventListener("touchstart", function (event) {
+      startX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    root.addEventListener("touchend", function (event) {
+      var dx = event.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) < 40) return;
+      if (document.documentElement.dir === "rtl") dx = -dx;
+      show(dx < 0 ? index + 1 : index - 1);
+      restart();
+    }, { passive: true });
+    show(0);
+    restart();
+  }
+
+  function initTabs() {
+    document.querySelectorAll("[data-tabs]").forEach(function (root) {
+      var tabs = Array.prototype.slice.call(root.querySelectorAll("[role='tab']"));
+      var panels = Array.prototype.slice.call(root.querySelectorAll("[role='tabpanel']"));
+      function select(index) {
+        tabs.forEach(function (tab, i) {
+          var on = i === index;
+          tab.setAttribute("aria-selected", on ? "true" : "false");
+          tab.tabIndex = on ? 0 : -1;
+          if (panels[i]) panels[i].hidden = !on;
+        });
+      }
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener("click", function () { select(i); });
+      });
+      select(0);
+    });
+  }
+
   initLang();
   initNav();
   initData();
   initContact();
   initPodcastForm();
+  initSlider();
+  initTabs();
   initMotion();
 })();
