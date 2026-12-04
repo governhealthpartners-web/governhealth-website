@@ -1101,19 +1101,33 @@ html[lang="en"] .reach-card b { font-family: var(--font-display-en); font-weight
 .place-note { color: var(--muted); margin-top: 14px; }
 .expert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .expert-card { display: grid; gap: 8px; align-content: start; }
-.expert-mark {
-  width: 72px;
-  height: 72px;
+.expert-photo {
+  width: 112px;
+  height: 112px;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
+  object-fit: cover;
   border: 1px solid var(--gold);
-  color: var(--espresso);
-  font-family: var(--font-display-en);
-  font-weight: 600;
-  font-size: 1.15rem;
   background: #fffdf9;
 }
+.gallery-block { margin-top: 36px; }
+.gallery-block .eyebrow { margin-bottom: 14px; }
+.program-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.program-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #fffdf9;
+}
+.program-gallery .gathering { object-position: center 42%; }
+.program-gallery .workshop { object-position: center 45%; }
+.program-gallery .break { object-position: 28% center; }
+.program-gallery .merch { object-position: center 28%; }
 .expert-card h3 { margin-bottom: 0; }
 .expert-card .creds { margin: 0; color: var(--gold-deep); font-weight: 700; }
 .expert-card ul { margin: 0; padding-inline-start: 1.15rem; color: var(--muted); }
@@ -1122,6 +1136,7 @@ html[lang="en"] .reach-card b { font-family: var(--font-display-en); font-weight
 html[lang="en"] .expert-card blockquote { font-family: var(--font-display-en); }
 @media (max-width: 800px) {
   .expert-grid { grid-template-columns: 1fr; }
+  .program-gallery { gap: 8px; }
 }
 .train-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .train-feature { border: 1px solid var(--gold); background: #fffdf9; }
