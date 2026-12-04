@@ -56,58 +56,47 @@
   }
 
   function sample(i, u, t, w, h, focus) {
-    var side = i % 2 === 0 ? -1 : 1;
-    var x0 = side < 0 ? -40 : w + 40;
-    var x = x0 + (focus.cx - x0) * u;
-    var dist = Math.min(1, Math.abs(x - focus.cx) / (w * 0.5));
+    var x = -24 + (w + 48) * u;
+    var dist = Math.min(1, Math.abs(x - focus.cx) / (w * 0.46));
     var chaos = dist * dist;
     var order = 1 - chaos;
-    var amp = w < 720 ? 36 : 62;
-    var silk = Math.sin(u * 6.2 + t * 0.33 + i * 0.71) * amp * chaos;
-    silk += Math.sin(u * 2.4 - t * 0.18 + i * 0.37) * amp * 0.48 * chaos;
-    var lane = ((i % 11) - 5) * (w < 720 ? 12 : 16);
-    var y = (focus.cy + Math.sin(i * 0.62) * h * 0.2) * chaos + (focus.cy + lane) * order + silk;
+    var amp = w < 720 ? 26 : 48;
+    var silk = Math.sin(u * 5.2 + t * 0.28 + i * 0.73) * amp * chaos;
+    silk += Math.sin(u * 2.05 - t * 0.15 + i * 0.41) * amp * 0.42 * chaos;
+    var lanes = w < 720 ? 5 : 7;
+    var spread = Math.min(focus.r * 0.78, w < 720 ? 72 : 120);
+    var lane = ((i % lanes) - (lanes - 1) / 2) * (spread / Math.max(1, lanes - 1));
+    var yLoose = focus.cy + Math.sin(i * 0.85) * h * 0.16 + silk;
+    var y = yLoose * chaos + (focus.cy + lane) * order;
     return [x, y];
   }
 
   function paint(ctx, layer, t, w, h, focus) {
-    var n = w < 720 ? 24 : 48;
-    var segs = w < 720 ? 18 : 28;
-    var i, s, pt, run;
+    var n = w < 720 ? 18 : 36;
+    var segs = w < 720 ? 20 : 32;
+    var i, s, pt, run, near;
     ctx.clearRect(0, 0, w, h);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    if (layer === "front") {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(focus.cx, focus.cy, focus.r * 0.98, 0, Math.PI * 2);
-      ctx.clip();
-    }
     for (i = 0; i < n; i++) {
       if (layer === "front" && i % 2 !== 0) continue;
       run = [];
       for (s = 0; s <= segs; s++) {
         pt = sample(i, s / segs, t, w, h, focus);
+        if (layer === "front") {
+          near = (pt[0] - focus.cx) * (pt[0] - focus.cx) + (pt[1] - focus.cy) * (pt[1] - focus.cy);
+          if (near > focus.r * focus.r * 1.05) {
+            strokeSilk(ctx, run, "0.28", 1.8, CHAMPAGNE);
+            strokeSilk(ctx, run, "0.55", 0.9, GOLD);
+            run = [];
+            continue;
+          }
+        }
         run.push(pt);
       }
-      strokeSilk(ctx, run, layer === "front" ? "0.35" : "0.16", layer === "front" ? 2.4 : 2.5, layer === "front" ? INK : CHAMPAGNE);
-      strokeSilk(ctx, run, layer === "front" ? "0.85" : (i % 4 === 0 ? "0.62" : "0.42"), layer === "front" ? 1.25 : (i % 5 === 0 ? 1.05 : 0.62), layer === "front" ? INK : (i % 4 === 0 ? CHAMPAGNE : GOLD));
+      strokeSilk(ctx, run, layer === "front" ? "0.3" : "0.15", layer === "front" ? 1.8 : 2.2, CHAMPAGNE);
+      strokeSilk(ctx, run, layer === "front" ? "0.62" : (i % 4 === 0 ? "0.55" : "0.36"), layer === "front" ? 0.95 : (i % 5 === 0 ? 1 : 0.6), GOLD);
     }
-    var lattice = w < 720 ? 6 : 8;
-    var step = w < 720 ? 18 : 20;
-    var span = layer === "front" ? focus.r : 220;
-    ctx.lineWidth = layer === "front" ? 0.9 : 0.65;
-    for (i = -lattice; i <= lattice; i++) {
-      if (i === 0) continue;
-      ctx.beginPath();
-      ctx.moveTo(focus.cx - span, focus.cy + i * step);
-      ctx.lineTo(focus.cx + span, focus.cy + i * step);
-      ctx.moveTo(focus.cx + i * step, focus.cy - span * 0.72);
-      ctx.lineTo(focus.cx + i * step, focus.cy + span * 0.72);
-      ctx.strokeStyle = (layer === "front" ? INK : GOLD) + (layer === "front" ? "0.45)" : "0.22)");
-      ctx.stroke();
-    }
-    if (layer === "front") ctx.restore();
   }
 
   function draw(now) {
