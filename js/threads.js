@@ -1,11 +1,9 @@
 (function () {
   "use strict";
   var back = document.getElementById("thread-canvas");
-  var front = document.getElementById("thread-front");
-  var mark = document.querySelector(".thread-mark");
-  if (!back || !front || !back.getContext) return;
+  var mark = document.querySelector(".thread-seal");
+  if (!back || !back.getContext) return;
   var bctx = back.getContext("2d", { alpha: true });
-  var fctx = front.getContext("2d", { alpha: true });
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var running = false;
   var raf = 0;
@@ -24,7 +22,6 @@
 
   function resize() {
     fit(back, bctx);
-    fit(front, fctx);
   }
 
   function focal() {
@@ -55,47 +52,44 @@
     ctx.stroke();
   }
 
-  function sample(i, u, t, w, h, focus) {
-    var x = -24 + (w + 48) * u;
-    var dist = Math.min(1, Math.abs(x - focus.cx) / (w * 0.46));
-    var chaos = dist * dist;
-    var order = 1 - chaos;
-    var amp = w < 720 ? 26 : 48;
-    var silk = Math.sin(u * 5.2 + t * 0.28 + i * 0.73) * amp * chaos;
-    silk += Math.sin(u * 2.05 - t * 0.15 + i * 0.41) * amp * 0.42 * chaos;
-    var lanes = w < 720 ? 5 : 7;
-    var spread = Math.min(focus.r * 0.78, w < 720 ? 72 : 120);
-    var lane = ((i % lanes) - (lanes - 1) / 2) * (spread / Math.max(1, lanes - 1));
-    var yLoose = focus.cy + Math.sin(i * 0.85) * h * 0.16 + silk;
-    var y = yLoose * chaos + (focus.cy + lane) * order;
+  function outward(i, u, t, w, h, focus, n) {
+    var angle = (i / n) * Math.PI * 2 - Math.PI / 2;
+    angle += Math.sin(i * 2.1) * 0.09;
+    var down = Math.max(0, Math.sin(angle));
+    var base = focus.r + 5;
+    var far = Math.hypot(w, h) * (0.42 + 0.14 * (0.5 + 0.5 * Math.sin(i * 1.37)));
+    far *= 1 - down * 0.58;
+    var dist = base + u * (far - base);
+    var sway = (w < 720 ? 7 : 13) * u * u;
+    var wave = Math.sin(u * 5.4 + t * 0.32 + i * 0.8) * sway;
+    wave += Math.sin(u * 2.3 - t * 0.16 + i) * sway * 0.55;
+    var c = Math.cos(angle);
+    var s = Math.sin(angle);
+    var x = focus.cx + c * dist - s * wave;
+    var y = focus.cy + s * dist + c * wave;
+    var dx = x - focus.cx;
+    var dy = y - focus.cy;
+    var rad = Math.hypot(dx, dy);
+    var minR = focus.r + 4;
+    if (rad < minR && rad > 0) {
+      x = focus.cx + (dx / rad) * minR;
+      y = focus.cy + (dy / rad) * minR;
+    }
     return [x, y];
   }
 
-  function paint(ctx, layer, t, w, h, focus) {
-    var n = w < 720 ? 18 : 36;
-    var segs = w < 720 ? 20 : 32;
-    var i, s, pt, run, near;
+  function paint(ctx, t, w, h, focus) {
+    var n = w < 720 ? 22 : 40;
+    var segs = w < 720 ? 18 : 28;
+    var i, s, run;
     ctx.clearRect(0, 0, w, h);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     for (i = 0; i < n; i++) {
-      if (layer === "front" && i % 2 !== 0) continue;
       run = [];
-      for (s = 0; s <= segs; s++) {
-        pt = sample(i, s / segs, t, w, h, focus);
-        if (layer === "front") {
-          near = (pt[0] - focus.cx) * (pt[0] - focus.cx) + (pt[1] - focus.cy) * (pt[1] - focus.cy);
-          if (near > focus.r * focus.r * 1.05) {
-            strokeSilk(ctx, run, "0.28", 1.8, CHAMPAGNE);
-            strokeSilk(ctx, run, "0.55", 0.9, GOLD);
-            run = [];
-            continue;
-          }
-        }
-        run.push(pt);
-      }
-      strokeSilk(ctx, run, layer === "front" ? "0.3" : "0.15", layer === "front" ? 1.8 : 2.2, CHAMPAGNE);
-      strokeSilk(ctx, run, layer === "front" ? "0.62" : (i % 4 === 0 ? "0.55" : "0.36"), layer === "front" ? 0.95 : (i % 5 === 0 ? 1 : 0.6), GOLD);
+      for (s = 0; s <= segs; s++) run.push(outward(i, s / segs, t, w, h, focus, n));
+      strokeSilk(ctx, run, "0.22", 2.1, CHAMPAGNE);
+      strokeSilk(ctx, run, i % 4 === 0 ? "0.62" : "0.4", i % 5 === 0 ? 1.05 : 0.7, GOLD);
     }
   }
 
@@ -103,9 +97,7 @@
     var w = back.clientWidth;
     var h = back.clientHeight;
     var t = reduce ? 2.4 : (now - t0) / 1000;
-    var focus = focal();
-    paint(bctx, "back", t, w, h, focus);
-    paint(fctx, "front", t, w, h, focus);
+    paint(bctx, t, w, h, focal());
     if (running && !reduce) raf = requestAnimationFrame(draw);
   }
 
