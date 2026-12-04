@@ -80,6 +80,11 @@
       : "مرحباً، أود التحقق من أهليتي لمؤهل مهني من كامبريدج (بكالوريوس أو ماجستير أو دكتوراه مهنية) عبر تقييم خبرتي العملية، من دون دراسة.";
     var href = "https://wa.me/971563888097?text=" + encodeURIComponent(msg);
     document.querySelectorAll("[data-wa-rpl]").forEach(function (a) { a.href = href; });
+    var guest = currentLang() === "en"
+      ? "Hello, I would like to book an episode on the Future Pulse podcast (نبض المستقبل)."
+      : "مرحباً، أود حجز حلقة في بودكاست نبض المستقبل.";
+    var guestHref = "https://wa.me/971563888097?text=" + encodeURIComponent(guest);
+    document.querySelectorAll("[data-wa-podcast]").forEach(function (a) { a.href = guestHref; });
   }
 
   function initLang() {
@@ -438,9 +443,28 @@
     }
   }
 
+  function initPodcastForm() {
+    var form = document.getElementById("podcast-form");
+    var fallback = document.getElementById("podcast-mailto");
+    if (!form || !fallback) return;
+    fallback.addEventListener("click", function () {
+      var data = new FormData(form);
+      var labels = currentLang() === "en"
+        ? ["Full name", "Email", "Mobile / WhatsApp", "Request type", "Story or request"]
+        : ["الاسم", "البريد", "الجوال / واتساب", "نوع الطلب", "القصة أو الطلب"];
+      var keys = ["name", "email", "phone", "podcast_request_type", "message"];
+      var body = keys.map(function (key, i) {
+        return labels[i] + ": " + (data.get(key) || "");
+      }).join("\n");
+      var subject = "Podcast guest request";
+      window.location.href = "mailto:governhealthpartners@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  }
+
   initLang();
   initNav();
   initData();
   initContact();
+  initPodcastForm();
   initMotion();
 })();

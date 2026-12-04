@@ -92,7 +92,7 @@
           <li data-ar="المجال كما على الغلاف: الرعاية الصحية الرقمية والذكاء الاصطناعي." data-en="Field, as on the cover: digital healthcare and artificial intelligence.">المجال كما على الغلاف: الرعاية الصحية الرقمية والذكاء الاصطناعي.</li>
           <li><span data-ar="سيرة أطول للمقدمة، وصورة مستقلة عن الغلاف، غير واردتين في الملف التعريفي." data-en="A longer host biography, and a photo separate from the cover, are not in the company profile.">سيرة أطول للمقدمة، وصورة مستقلة عن الغلاف، غير واردتين في الملف التعريفي.</span> <span class="needs-info">[يحتاج تأكيد / NEEDS INFO]</span></li>
         </ul>
-        <p><a class="btn btn-ghost" href="contact.html?type=podcast" data-ar="راسلونا بخصوص البودكاست" data-en="Write to us about the podcast">راسلونا بخصوص البودكاست</a> <a class="btn btn-primary" href="https://www.youtube.com/@GovernHealthPartners" target="_blank" rel="noopener noreferrer" data-ar="القناة على يوتيوب" data-en="YouTube channel">القناة على يوتيوب</a></p>
+        <p><a class="btn btn-primary" href="#be-a-guest" data-ar="كن ضيفاً / احجز حلقتك" data-en="Be a guest / Book your episode">كن ضيفاً / احجز حلقتك</a> <a class="btn btn-ghost" href="https://www.youtube.com/@GovernHealthPartners" target="_blank" rel="noopener noreferrer" data-ar="القناة على يوتيوب" data-en="YouTube channel">القناة على يوتيوب</a></p>
       </div>
     </div>
     <div>
@@ -102,6 +102,55 @@
         <noscript><p class="notice">فعّلوا JavaScript لعرض الحلقات.</p></noscript>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section" id="be-a-guest">
+  <div class="container contact-grid">
+    <div>
+      <p class="eyebrow" data-ar="كن ضيفاً" data-en="Be a guest">كن ضيفاً</p>
+      <h2 data-ar="احجز حلقتك." data-en="Book your podcast episode.">احجز حلقتك.</h2>
+      <p data-ar="الحلقات مدفوعة. أرسلوا فكرتكم، ونرد بعرض مفصّل يناسب طلبكم. لا يُذكر سعر ثابت هنا." data-en="Episodes are paid. Send your idea, and we will reply with an offer tailored to your request. No fixed price is listed here.">الحلقات مدفوعة. أرسلوا فكرتكم، ونرد بعرض مفصّل يناسب طلبكم. لا يُذكر سعر ثابت هنا.</p>
+      <p><a class="btn btn-accent" data-wa-podcast href="https://wa.me/971563888097" target="_blank" rel="noopener noreferrer" data-ar="أو عبر واتساب" data-en="Or on WhatsApp">أو عبر واتساب</a></p>
+      <p class="meta"><a href="tel:+971563888097" dir="ltr">+971 56 388 8097</a></p>
+    </div>
+    <form id="podcast-form" class="panel" action="https://formsubmit.co/governhealthpartners@gmail.com" method="POST" accept-charset="UTF-8">
+      <h2 data-ar="طلب الظهور" data-en="Appearance request">طلب الظهور</h2>
+      <input type="hidden" name="_subject" value="Podcast guest request">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://governhealthpartners-web.github.io/governhealth-website/thanks.html">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <div>
+        <label for="guest-name"><span data-ar="الاسم الكامل" data-en="Full name">الاسم الكامل</span> <span class="req">*</span></label>
+        <input id="guest-name" name="name" type="text" required autocomplete="name" data-ar-placeholder="الاسم الكامل" data-en-placeholder="Full name" placeholder="الاسم الكامل">
+      </div>
+      <div>
+        <label for="guest-email"><span data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</span> <span class="req">*</span></label>
+        <input id="guest-email" name="email" type="email" required autocomplete="email" placeholder="name@example.com">
+      </div>
+      <div>
+        <label for="guest-phone"><span data-ar="الجوال / واتساب" data-en="Mobile / WhatsApp">الجوال / واتساب</span> <span class="req">*</span></label>
+        <input id="guest-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+971">
+      </div>
+      <div>
+        <label for="podcast_request_type"><span data-ar="نوع الطلب" data-en="Request type">نوع الطلب</span> <span class="req">*</span></label>
+        <select id="podcast_request_type" name="podcast_request_type" required>
+          <option value="guest" data-ar="ضيف في حلقة" data-en="Guest on an episode">ضيف في حلقة</option>
+          <option value="life_story" data-ar="أحكي قصة حياتي" data-en="Tell my life story">أحكي قصة حياتي</option>
+          <option value="sponsored" data-ar="محتوى برعاية أو مخصص" data-en="Sponsored or custom content">محتوى برعاية أو مخصص</option>
+          <option value="other" data-ar="أخرى" data-en="Other">أخرى</option>
+        </select>
+      </div>
+      <div>
+        <label for="guest-message"><span data-ar="القصة أو الفكرة أو تفاصيل الطلب" data-en="Your story, idea, or request details">القصة أو الفكرة أو تفاصيل الطلب</span> <span class="req">*</span></label>
+        <textarea id="guest-message" name="message" required data-ar-placeholder="ما الذي تودون قوله في الحلقة؟" data-en-placeholder="What would you like to say on the episode?" placeholder="ما الذي تودون قوله في الحلقة؟"></textarea>
+      </div>
+      <p class="form-note" data-ar="الحلقات مدفوعة. بعد الإرسال نرد بعرض مفصّل، من دون سعر معلن على هذه الصفحة." data-en="Episodes are paid. After you send this, we reply with a tailored offer. No price is published on this page.">الحلقات مدفوعة. بعد الإرسال نرد بعرض مفصّل، من دون سعر معلن على هذه الصفحة.</p>
+      <div class="actions">
+        <button class="btn btn-accent" type="submit" data-ar="أرسل الطلب" data-en="Send the request">أرسل الطلب</button>
+        <button class="btn btn-ghost" type="button" id="podcast-mailto" data-ar="أو أرسل عبر البريد" data-en="Or send by email">أو أرسل عبر البريد</button>
+      </div>
+    </form>
   </div>
 </section>
 
