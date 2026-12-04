@@ -573,6 +573,72 @@
     });
   }
 
+  function initGallery() {
+    var gallery = document.querySelector(".program-gallery");
+    if (!gallery) return;
+    var buttons = Array.prototype.slice.call(gallery.querySelectorAll(".gallery-open"));
+    if (!buttons.length) return;
+
+    var dialog = document.createElement("dialog");
+    dialog.className = "lightbox";
+    dialog.innerHTML =
+      '<button type="button" class="lightbox-close" aria-label="إغلاق">×</button>' +
+      '<button type="button" class="lightbox-nav lightbox-prev" aria-label="الصورة السابقة"><span class="chev" aria-hidden="true">‹</span></button>' +
+      '<figure><img alt=""><figcaption></figcaption></figure>' +
+      '<button type="button" class="lightbox-nav lightbox-next" aria-label="الصورة التالية"><span class="chev" aria-hidden="true">›</span></button>';
+    document.body.appendChild(dialog);
+
+    var img = dialog.querySelector("img");
+    var cap = dialog.querySelector("figcaption");
+    var index = 0;
+
+    function captionOf(btn) {
+      var fig = btn.closest("figure");
+      var node = fig ? fig.querySelector("figcaption") : null;
+      return node ? node.textContent : "";
+    }
+
+    function show(i) {
+      index = (i + buttons.length) % buttons.length;
+      var photo = buttons[index].querySelector("img");
+      img.src = photo.currentSrc || photo.src;
+      img.alt = photo.alt || "";
+      cap.textContent = captionOf(buttons[index]);
+    }
+
+    function syncLabels() {
+      var en = currentLang() === "en";
+      dialog.querySelector(".lightbox-close").setAttribute("aria-label", en ? "Close" : "إغلاق");
+      dialog.querySelector(".lightbox-prev").setAttribute("aria-label", en ? "Previous photo" : "الصورة السابقة");
+      dialog.querySelector(".lightbox-next").setAttribute("aria-label", en ? "Next photo" : "الصورة التالية");
+      buttons.forEach(function (btn) {
+        var word = en ? "Open photo" : "افتح الصورة";
+        btn.setAttribute("aria-label", word + ": " + captionOf(btn));
+      });
+      if (dialog.open) show(index);
+    }
+
+    buttons.forEach(function (btn, i) {
+      btn.addEventListener("click", function () {
+        show(i);
+        if (!dialog.open) dialog.showModal();
+      });
+    });
+    dialog.querySelector(".lightbox-close").addEventListener("click", function () { dialog.close(); });
+    dialog.querySelector(".lightbox-prev").addEventListener("click", function () { show(index - 1); });
+    dialog.querySelector(".lightbox-next").addEventListener("click", function () { show(index + 1); });
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("keydown", function (event) {
+      var rtl = document.documentElement.dir === "rtl";
+      if (event.key === "ArrowRight") show(rtl ? index - 1 : index + 1);
+      else if (event.key === "ArrowLeft") show(rtl ? index + 1 : index - 1);
+    });
+    document.addEventListener("gh-langchange", syncLabels);
+    syncLabels();
+  }
+
   initLang();
   initNav();
   initData();
@@ -581,4 +647,5 @@
   initSlider();
   initTabs();
   initMotion();
+  initGallery();
 })();

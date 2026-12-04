@@ -1114,20 +1114,96 @@ html[lang="en"] .reach-card b { font-family: var(--font-display-en); font-weight
 .program-gallery {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 16px 12px;
 }
-.program-gallery img {
+.gallery-item { margin: 0; min-width: 0; }
+.gallery-open {
+  display: block;
   width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fffdf9;
+  cursor: zoom-in;
+  color: inherit;
+}
+.gallery-open:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
+.gallery-open img {
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  background: #fffdf9;
+  border: 0;
+  border-radius: 0;
 }
-.program-gallery .gathering { object-position: center 42%; }
-.program-gallery .workshop { object-position: center 45%; }
-.program-gallery .break { object-position: 28% center; }
-.program-gallery .merch { object-position: center 28%; }
+.program-gallery .gathering { object-position: center 40%; }
+.program-gallery .workshop { object-position: center 42%; }
+.program-gallery .break { object-position: 30% center; }
+.program-gallery .merch { object-position: center 24%; }
+.program-gallery .ecg-lecture { object-position: center 36%; }
+.program-gallery .ecg-course { object-position: center 30%; }
+.program-gallery .hands-on { object-position: center 42%; }
+.program-gallery .session { object-position: center 36%; }
+.program-gallery .group,
+.program-gallery .group-large { object-position: center 48%; }
+.gallery-item figcaption {
+  margin: 8px 2px 0;
+  color: var(--gold-deep);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+@media (min-width: 960px) {
+  .program-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .program-gallery .span-2 { grid-column: span 2; }
+}
+.lightbox {
+  border: 0;
+  padding: 36px 52px 12px;
+  background: transparent;
+  max-width: min(1080px, 96vw);
+  width: min(1080px, 96vw);
+  overflow: visible;
+}
+.lightbox::backdrop { background: rgba(28, 22, 20, 0.88); }
+.lightbox figure { margin: 0; }
+.lightbox img {
+  display: block;
+  width: 100%;
+  max-height: min(78vh, 860px);
+  object-fit: contain;
+  border-radius: 16px;
+  background: #1c1614;
+}
+.lightbox figcaption {
+  margin: 12px 0 0;
+  text-align: center;
+  color: #fbf7f1;
+  font-weight: 700;
+}
+.lightbox-close, .lightbox-nav {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 247, 241, 0.45);
+  background: rgba(28, 22, 20, 0.62);
+  color: #fbf7f1;
+  cursor: pointer;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+.lightbox-close { top: 0; inset-inline-end: 4px; }
+.lightbox-prev { top: 46%; inset-inline-start: 0; }
+.lightbox-next { top: 46%; inset-inline-end: 0; }
+html[dir="rtl"] .lightbox-prev .chev,
+html[dir="rtl"] .lightbox-next .chev { display: inline-block; transform: scaleX(-1); }
+@media (max-width: 700px) {
+  .lightbox { padding: 40px 8px 8px; }
+  .lightbox-prev { inset-inline-start: 4px; }
+  .lightbox-next { inset-inline-end: 4px; }
+}
 .expert-card h3 { margin-bottom: 0; }
 .expert-card .creds { margin: 0; color: var(--gold-deep); font-weight: 700; }
 .expert-card ul { margin: 0; padding-inline-start: 1.15rem; color: var(--muted); }
@@ -1136,7 +1212,7 @@ html[lang="en"] .reach-card b { font-family: var(--font-display-en); font-weight
 html[lang="en"] .expert-card blockquote { font-family: var(--font-display-en); }
 @media (max-width: 800px) {
   .expert-grid { grid-template-columns: 1fr; }
-  .program-gallery { gap: 8px; }
+  .program-gallery { gap: 12px 8px; }
 }
 .train-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .train-feature { border: 1px solid var(--gold); background: #fffdf9; }
