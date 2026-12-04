@@ -69,7 +69,16 @@
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
     try { localStorage.setItem(KEY, isEn ? "en" : "ar"); } catch (e) {}
+    updateWaLinks();
     document.dispatchEvent(new CustomEvent("gh-langchange"));
+  }
+
+  function updateWaLinks() {
+    var msg = currentLang() === "en"
+      ? "Hello, I would like to check my eligibility for a Cambridge professional Master's or Doctorate based on my work experience (RPL). There is no studying."
+      : "مرحباً، أود التحقق من أهليتي لمؤهل مهني من كامبريدج (ماجستير أو دكتوراه مهنية) عبر تقييم خبرتي العملية، من دون دراسة.";
+    var href = "https://wa.me/971563888097?text=" + encodeURIComponent(msg);
+    document.querySelectorAll("[data-wa-rpl]").forEach(function (a) { a.href = href; });
   }
 
   function initLang() {
