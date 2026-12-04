@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-label="Placeholder">
   <rect width="960" height="640" fill="#E7F0EA"/>
-  <rect x="28" y="28" width="904" height="584" fill="none" stroke="#14352A" stroke-width="3" stroke-dasharray="12 10"/>
-  <text x="480" y="250" text-anchor="middle" fill="#14352A" font-family="Tahoma, Arial, sans-serif" font-size="42" font-weight="700">صورة توضيحية</text>
-  <text x="480" y="310" text-anchor="middle" fill="#6B4B30" font-family="Tahoma, Arial, sans-serif" font-size="28" font-weight="700">PLACEHOLDER · EVENT</text>
-  <text x="480" y="370" text-anchor="middle" fill="#3E4C45" font-family="Tahoma, Arial, sans-serif" font-size="24">ستُستبدل بصورة حقيقية لاحقاً</text>
+  <rect x="28" y="28" width="904" height="584" fill="none" stroke="#1C1614" stroke-width="3" stroke-dasharray="12 10"/>
+  <text x="480" y="250" text-anchor="middle" fill="#1C1614" font-family="Tahoma, Arial, sans-serif" font-size="42" font-weight="700">صورة توضيحية</text>
+  <text x="480" y="310" text-anchor="middle" fill="#584840" font-family="Tahoma, Arial, sans-serif" font-size="28" font-weight="700">PLACEHOLDER · EVENT</text>
+  <text x="480" y="370" text-anchor="middle" fill="#5C5148" font-family="Tahoma, Arial, sans-serif" font-size="24">ستُستبدل بصورة حقيقية لاحقاً</text>
 </svg>
