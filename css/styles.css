@@ -1100,6 +1100,9 @@ html[lang="en"] .reach-card b { font-family: var(--font-display-en); font-weight
 .site-footer .reach-grid { margin: 8px 0 28px; }
 .place-note { color: var(--muted); margin-top: 14px; }
 .train-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.train-feature { border: 1px solid var(--gold); background: #fffdf9; }
+.train-grid .train-feature { grid-column: 1 / -1; }
+.mark-uae { display: inline-block; margin: 0 0 10px; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: var(--espresso); font-weight: 700; font-size: .82rem; }
 .stats[hidden] { display: none !important; }
 
 @media (max-width: 1280px) {
