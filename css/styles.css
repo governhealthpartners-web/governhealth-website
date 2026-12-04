@@ -1101,6 +1101,30 @@ html[lang="en"] .reach-card b { font-family: var(--font-display-en); font-weight
 .place-note { color: var(--muted); margin-top: 14px; }
 .expert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .expert-card { display: grid; gap: 8px; align-content: start; }
+.expert-featured {
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 28px;
+  align-items: center;
+  border-color: var(--gold);
+  background: #fffdf9;
+  box-shadow: 0 10px 26px rgba(28, 22, 20, 0.06);
+}
+.expert-featured .expert-photo { width: 132px; height: 132px; }
+.expert-body { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.expert-badge {
+  justify-self: start;
+  margin: 0;
+  padding: 3px 11px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--gold-deep);
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.expert-roles { margin: 0; color: var(--espresso); font-weight: 700; }
 .expert-photo {
   width: 112px;
   height: 112px;
@@ -1212,6 +1236,8 @@ html[dir="rtl"] .lightbox-next .chev { display: inline-block; transform: scaleX(
 html[lang="en"] .expert-card blockquote { font-family: var(--font-display-en); }
 @media (max-width: 800px) {
   .expert-grid { grid-template-columns: 1fr; }
+  .expert-featured { grid-template-columns: 1fr; }
+  .expert-featured .expert-photo { width: 112px; height: 112px; }
   .program-gallery { gap: 12px 8px; }
 }
 .train-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -1488,7 +1514,6 @@ html[dir="ltr"] .photo-hero-shade {
   height: 100%;
 }
 #thread-canvas { z-index: 0; }
-.thread-front { z-index: 2; pointer-events: none; }
 .thread-stack {
   position: relative;
   z-index: 1;
@@ -1498,13 +1523,25 @@ html[dir="ltr"] .photo-hero-shade {
   gap: 22px;
   width: min(920px, calc(100% - 40px));
 }
-.thread-mark {
+.thread-seal {
   position: relative;
-  z-index: 1;
-  width: max(132px, min(320px, 46vw, calc(100svh - 500px)));
-  height: auto;
-  aspect-ratio: 1;
+  z-index: 2;
   flex: none;
+  width: max(132px, min(320px, 46vw, calc(100svh - 500px)));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fffdf9;
+  box-shadow: 0 14px 32px rgba(28, 22, 20, 0.14);
+}
+.thread-mark {
+  position: absolute;
+  width: 110%;
+  max-width: none;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-57%, -50%);
   background: transparent;
 }
 .thread-copy {
@@ -1534,6 +1571,6 @@ html[dir="ltr"] .photo-hero-shade {
 .thread-hero .actions { justify-content: center; margin-top: 8px; }
 @media (max-width: 700px) {
   .thread-hero { min-height: calc(100svh - 108px); padding-bottom: 88px; }
-  .thread-mark { width: max(148px, min(210px, 58vw, calc(100svh - 520px))); }
+  .thread-seal { width: max(148px, min(210px, 58vw, calc(100svh - 520px))); }
   .thread-stack { gap: 16px; }
 }
