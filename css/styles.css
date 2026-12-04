@@ -798,6 +798,7 @@ textarea { min-height: 140px; resize: vertical; }
   body { padding-bottom: 84px; }
   .section-head { display: block; }
   .dl div { grid-template-columns: 1fr; gap: 0; }
+  .header-social-link { width: 34px; height: 34px; }
   .brand-text {
     position: absolute;
     width: 1px;
