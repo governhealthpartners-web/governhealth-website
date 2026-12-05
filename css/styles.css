@@ -906,7 +906,8 @@ textarea { min-height: 140px; resize: vertical; }
   .section { padding: 46px 0; }
   .hero { padding-top: 32px; }
   .card-grid, .card-grid.five, .work-grid, .values, .steps, .doc-grid, .svc-grid, .accred-grid { grid-template-columns: 1fr; }
-  body { padding-bottom: 84px; }
+  body { padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px)); }
+  .expert-card { padding-bottom: 96px; }
   .section-head { display: block; }
   .dl div { grid-template-columns: 1fr; gap: 0; }
   .header-social-link { width: 34px; height: 34px; }
@@ -1338,6 +1339,16 @@ html[dir="rtl"] .lightbox-next .chev { display: inline-block; transform: scaleX(
 .expert-card h3 { margin-bottom: 0; }
 .expert-card .creds { margin: 0; color: var(--gold-deep); font-weight: 700; }
 .expert-card ul { margin: 0; padding-inline-start: 1.15rem; color: var(--muted); }
+.expert-card,
+.expert-card p,
+.expert-card li,
+.expert-body {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: break-word;
+}
 .expert-card li { margin: 4px 0; }
 .expert-card blockquote { margin: 0; color: var(--espresso); font-family: var(--font-display-ar); }
 html[lang="en"] .expert-card blockquote { font-family: var(--font-display-en); }
