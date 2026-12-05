@@ -205,7 +205,7 @@
     host.textContent = "";
     if (!items.length) {
       var empty = el("p", "empty");
-      setText(empty, currentLang() === "en" ? "No courses in the data file yet." : "لا توجد دورات في ملف البيانات بعد.");
+      setText(empty, currentLang() === "en" ? "No courses are published yet." : "لا توجد دورات منشورة حالياً.");
       host.appendChild(empty);
       return;
     }
@@ -227,6 +227,7 @@
       [
         [currentLang() === "en" ? "Audience" : "الجمهور", textOf(item.audience)]
       ].forEach(function (pair) {
+        if (!pair[1] || pair[1].indexOf("NEEDS INFO") !== -1 || pair[1].indexOf("يحتاج تأكيد") !== -1) return;
         var li = el("li");
         var strong = el("b");
         strong.textContent = pair[0] + ": ";
@@ -236,7 +237,7 @@
         li.appendChild(span);
         meta.appendChild(li);
       });
-      body.appendChild(meta);
+      if (meta.childNodes.length) body.appendChild(meta);
       var topics = textOf(item.topics);
       if (Array.isArray(item.topics)) topics = item.topics;
       var list = item.topics && (item.topics[currentLang()] || item.topics.ar);
@@ -269,17 +270,20 @@
     host.textContent = "";
     if (!items.length) {
       var empty = el("p", "empty");
-      setText(empty, currentLang() === "en" ? "No work items in the data file yet." : "لا توجد أعمال في ملف البيانات بعد.");
+      setText(empty, currentLang() === "en" ? "No work is published yet." : "لا توجد أعمال منشورة حالياً.");
       host.appendChild(empty);
       return;
     }
     var grid = el("div", "work-grid");
     items.forEach(function (item) {
       var card = el("article", "card work-card");
-      var img = el("img");
-      img.src = safeImg(item.image) || "assets/placeholders/work-training.svg";
-      img.alt = textOf(item.imageAlt);
-      card.appendChild(img);
+      var imgSrc = safeImg(item.image);
+      if (imgSrc) {
+        var img = el("img");
+        img.src = imgSrc;
+        img.alt = textOf(item.imageAlt);
+        card.appendChild(img);
+      }
       var body = el("div", "card-body");
       var b = badge(item.example);
       if (b) body.appendChild(b);
@@ -307,7 +311,7 @@
     host.textContent = "";
     if (!items.length) {
       var empty = el("p", "empty");
-      setText(empty, currentLang() === "en" ? "No episodes in the data file yet." : "لا توجد حلقات في ملف البيانات بعد.");
+      setText(empty, currentLang() === "en" ? "Episodes are published here as they are released." : "تُنشر الحلقات هنا عند صدورها.");
       host.appendChild(empty);
       return;
     }
@@ -380,7 +384,8 @@
     var limit = host.getAttribute("data-limit");
     var file = kind === "courses" ? "data/courses.json" : kind === "work" ? "data/work.json" : "data/episodes.json";
     load(file).then(function (items) {
-      var slice = limit ? items.slice(0, Number(limit)) : items;
+      var published = items.filter(function (item) { return !item.example; });
+      var slice = limit ? published.slice(0, Number(limit)) : published;
       if (kind === "courses") renderCourses(host, slice);
       else if (kind === "work") renderWork(host, slice);
       else renderEpisodes(host, slice);
@@ -388,8 +393,8 @@
       host.textContent = "";
       var p = el("p", "notice");
       setText(p, currentLang() === "en"
-        ? "The data file could not be loaded. " + PLACEHOLDER
-        : "تعذّر تحميل ملف البيانات. " + PLACEHOLDER);
+        ? "This section could not be loaded. Refresh the page."
+        : "تعذّر تحميل هذا القسم. حدّثوا الصفحة.");
       host.appendChild(p);
     });
   }

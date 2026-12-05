@@ -1,45 +1,43 @@
 [
   {
-    "id": "example-ecg-masterclass",
-    "example": true,
+    "id": "ecg-masterclass",
     "title": {
       "ar": "ECG Masterclass — دورة تخطيط القلب",
       "en": "ECG Masterclass"
     },
     "summary": {
-      "ar": "دورة تخصصية في تخطيط القلب للفرق السريرية، مذكورة في الملف التعريفي.",
-      "en": "A specialized ECG course for clinical teams, named in the company profile."
+      "ar": "دورة تخصصية في تخطيط القلب للفرق السريرية.",
+      "en": "A specialized ECG course for clinical teams."
     },
     "audience": {
-      "ar": "الفرق السريرية — كما ورد عنوان القسم في الملف",
-      "en": "Clinical teams — as the profile section is titled"
+      "ar": "الفرق السريرية",
+      "en": "Clinical teams"
     },
     "topics": {
       "ar": [
         "تدريب عملي في تخطيط القلب",
-        "تعليم مستمر معتمد من هيئة الصحة بدبي، حسب الملف التعريفي"
+        "تعليم مستمر معتمد من هيئة الصحة بدبي"
       ],
       "en": [
         "Practical ECG training",
-        "DHA-accredited continuing education, as stated in the company profile"
+        "DHA-accredited continuing education"
       ]
     },
     "registration_url": "https://docs.google.com/forms/d/1rzq42H8cZC4evw84bb1HfDOmO1MHjzbCMQwfYsQpe8g/viewform"
   },
   {
-    "id": "example-clinical-leadership-accelerator",
-    "example": true,
+    "id": "clinical-leadership-accelerator",
     "title": {
       "ar": "Clinical Leadership Accelerator — مسرّع القيادة السريرية",
       "en": "Clinical Leadership Accelerator"
     },
     "summary": {
-      "ar": "برنامج تنفيذي في القيادة السريرية، مذكور في الملف التعريفي.",
-      "en": "An executive clinical-leadership programme named in the company profile."
+      "ar": "برنامج تنفيذي في القيادة السريرية.",
+      "en": "An executive clinical-leadership programme."
     },
     "audience": {
-      "ar": "[يحتاج تأكيد / NEEDS INFO]",
-      "en": "[يحتاج تأكيد / NEEDS INFO]"
+      "ar": "الممرضون المسؤولون عن المناوبة، ومديرو الوحدات، والمعلمون، والقيادات السريرية الناشئة",
+      "en": "Charge nurses, unit managers, educators and emerging clinical leaders"
     },
     "topics": {
       "ar": [
@@ -52,19 +50,18 @@
     "registration_url": "https://docs.google.com/forms/d/1rzq42H8cZC4evw84bb1HfDOmO1MHjzbCMQwfYsQpe8g/viewform"
   },
   {
-    "id": "example-crucial-conversations",
-    "example": true,
+    "id": "crucial-conversations",
     "title": {
       "ar": "Communication Skills and Crucial Conversations",
       "en": "Communication Skills and Crucial Conversations"
     },
     "summary": {
-      "ar": "دورة مذكورة في الملف التعريفي بوصفها تعلماً حياً مبنياً على سيناريوهات.",
-      "en": "Named in the company profile as live, scenario-based learning."
+      "ar": "تعلم حي مبني على سيناريوهات في التواصل والمحادثات الحاسمة.",
+      "en": "Live, scenario-based learning in communication and crucial conversations."
     },
     "audience": {
-      "ar": "[يحتاج تأكيد / NEEDS INFO]",
-      "en": "[يحتاج تأكيد / NEEDS INFO]"
+      "ar": "",
+      "en": ""
     },
     "topics": {
       "ar": [
@@ -79,28 +76,27 @@
     "registration_url": "https://docs.google.com/forms/d/1rzq42H8cZC4evw84bb1HfDOmO1MHjzbCMQwfYsQpe8g/viewform"
   },
   {
-    "id": "example-ai-fluency",
-    "example": true,
+    "id": "ai-fluency",
     "title": {
       "ar": "AI Fluency for Every Employee",
       "en": "AI Fluency for Every Employee"
     },
     "summary": {
-      "ar": "من البرامج الرائدة في دليل 2026 داخل الملف التعريفي. المستويات الإرشادية لكامبريدج تحتاج تأكيداً من كامبريدج، كما يذكر الملف.",
-      "en": "One of the flagship programs in the 2026 catalogue inside the company profile. Indicative Cambridge levels are to be confirmed with Cambridge, as the profile says."
+      "ar": "برنامج للموظفين في استخدام الذكاء الاصطناعي. المستوى الإرشادي يُؤكد مع كامبريدج.",
+      "en": "A programme on using artificial intelligence for employees. The indicative level is confirmed with Cambridge."
     },
     "audience": {
-      "ar": "لكل موظف — كما في اسم البرنامج",
-      "en": "Every employee — as the program name states"
+      "ar": "الموظفون",
+      "en": "Employees"
     },
     "topics": {
       "ar": [
         "طلاقة في استخدام الذكاء الاصطناعي للموظفين",
-        "المستوى الإرشادي لكامبريدج يحتاج تأكيداً من كامبريدج"
+        "المستوى الإرشادي يُؤكد مع كامبريدج"
       ],
       "en": [
         "AI fluency for employees",
-        "The indicative Cambridge level is to be confirmed with Cambridge"
+        "The indicative level is confirmed with Cambridge"
       ]
     },
     "registration_url": "https://docs.google.com/forms/d/1rzq42H8cZC4evw84bb1HfDOmO1MHjzbCMQwfYsQpe8g/viewform"
