@@ -1122,6 +1122,35 @@ body.has-ticker .site-header { top: 42px; }
   stroke-linejoin: round;
 }
 .spec-cta { display: flex; justify-content: center; margin: 26px 0 0; }
+.poster-block { margin-top: 32px; }
+.poster-block h3 { margin: 0 0 8px; }
+.poster-block .spec-intro { margin-bottom: 16px; }
+.poster-gallery { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.poster-gallery img { aspect-ratio: 1 / 1; object-position: center 18%; }
+.poster-gallery figcaption { display: none; }
+.event-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.event-mark {
+  width: 112px;
+  height: 112px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: var(--beige-100);
+  border: 1px dashed var(--gold);
+  color: var(--bronze-700);
+}
+.event-mark svg { width: 42px; height: 42px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.event-card h3 { margin: 0 0 6px; }
+.event-card p { margin: 0; }
+.event-date { color: var(--gold-deep); font-weight: 700; margin-bottom: 6px; }
+@media (max-width: 700px) {
+  .event-card { grid-template-columns: 1fr; justify-items: start; }
+}
 @media (max-width: 700px) {
   .spec-block { padding: 20px 14px 18px; }
   .level-row { grid-template-columns: 1fr 1fr; }

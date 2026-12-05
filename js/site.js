@@ -579,8 +579,10 @@
   }
 
   function initGallery() {
-    var gallery = document.querySelector(".program-gallery");
-    if (!gallery) return;
+    document.querySelectorAll(".program-gallery").forEach(setupGallery);
+  }
+
+  function setupGallery(gallery) {
     var buttons = Array.prototype.slice.call(gallery.querySelectorAll(".gallery-open"));
     if (!buttons.length) return;
 
