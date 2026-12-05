@@ -1,65 +1,13 @@
 [
   {
-    "id": "example-clinical-workshop",
-    "example": true,
+    "id": "cnos-nals-forum-2026",
     "title": {
-      "ar": "ورشة قيادة سريرية",
-      "en": "Clinical leadership workshop"
+      "ar": "منتدى National CNOs & NALs Forum",
+      "en": "National CNOs & NALs Forum"
     },
     "role": {
-      "ar": "تصميم وتقديم تعلم تطبيقي مبني على مسؤوليات سريرية وقرارات حقيقية، ضمن مسار تطوير القيادات.",
-      "en": "Design and delivery of applied learning built around real clinical responsibilities and decisions, within leadership development."
-    },
-    "note": {
-      "ar": "مثال توضيحي من وصف الخدمات في الملف التعريفي. لا يسمي عميلاً. الصورة ليست لنشاط حقيقي.",
-      "en": "An illustrative example drawn from the service description in the company profile. It names no client. The image is not a photo of a real activity."
-    },
-    "image": "assets/placeholders/work-training.svg",
-    "imageAlt": {
-      "ar": "صورة توضيحية مكتوب عليها أنها ستُستبدل بصورة حقيقية لورشة تدريب",
-      "en": "Placeholder image labelled as awaiting a real photo of a training workshop"
-    }
-  },
-  {
-    "id": "example-healthcare-forum",
-    "example": true,
-    "title": {
-      "ar": "ملتقى أو مؤتمر صحي",
-      "en": "Healthcare forum or conference"
-    },
-    "role": {
-      "ar": "إدارة الفعالية من التخطيط إلى ما بعد انعقادها: الأجندة، والمتحدثون، والتسجيل، والمكان، والتنفيذ في الموقع، وتقرير ما بعد الفعالية.",
-      "en": "End-to-end event management: agenda, speakers, registration, venue, on-site execution, and post-event reporting."
-    },
-    "note": {
-      "ar": "مثال توضيحي. لا توجد في الملفات أسماء فعاليات نُفذت ولا صور لها. الصورة ليست لنشاط حقيقي.",
-      "en": "An illustrative example. The source files do not name delivered events or include their photos. The image is not a photo of a real activity."
-    },
-    "image": "assets/placeholders/work-event.svg",
-    "imageAlt": {
-      "ar": "صورة توضيحية مكتوب عليها أنها ستُستبدل بصورة حقيقية لفعالية",
-      "en": "Placeholder image labelled as awaiting a real photo of an event"
-    }
-  },
-  {
-    "id": "example-needs-review",
-    "example": true,
-    "title": {
-      "ar": "مراجعة احتياج وقدرات",
-      "en": "Needs and capability review"
-    },
-    "role": {
-      "ar": "تقييم الاحتياج التدريبي ومراجعة الممارسة السريرية، ثم تصميم إطار برنامج يلائم سير العمل في الجهة.",
-      "en": "Training needs analysis and a clinical practice review, then a program framework built around the organization’s workflows."
-    },
-    "note": {
-      "ar": "مثال توضيحي لدور الاستشارة كما ورد في الملف. ليس دراسة حالة لجهة مسماة. الصورة ليست لنشاط حقيقي.",
-      "en": "An illustrative example of the consulting role described in the profile. It is not a case study of a named organization. The image is not a photo of a real activity."
-    },
-    "image": "assets/placeholders/work-consulting.svg",
-    "imageAlt": {
-      "ar": "صورة توضيحية مكتوب عليها أنها ستُستبدل بصورة حقيقية لعمل استشاري",
-      "en": "Placeholder image labelled as awaiting a real photo of consulting work"
+      "ar": "نسّقت GovernHealth المنتدى مع جمعية التمريض الإماراتية في 24 سبتمبر 2026 في مدينة الشيخ شخبوط الطبية (SSMC)، أبوظبي.",
+      "en": "GovernHealth coordinated the forum with the Emirates Nursing Association on 24 September 2026 at Sheikh Shakhbout Medical City (SSMC), Abu Dhabi."
     }
   }
 ]
