@@ -1019,6 +1019,11 @@ body.has-ticker .site-header { top: 42px; }
 .accred-grid figure:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(28,22,20,.12); }
 .accred-grid img { height: 74px; width: auto; max-width: 100%; }
 .accred-grid figcaption { margin-top: 8px; font-weight: 700; font-size: .88rem; text-align: center; color: var(--green-900); }
+.partner-block { margin-top: 36px; }
+.partner-grid { grid-template-columns: minmax(0, 420px); }
+.partner-grid img { height: auto; max-height: 120px; width: min(100%, 280px); object-fit: contain; }
+.partner-grid a { display: grid; justify-items: center; }
+.partner-note { margin: 14px 0 0; color: var(--muted); max-width: 46rem; }
 .legal-note { font-size: .95rem; }
 .legal-note.on-light { color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
 .site-footer .legal-note { color: #e7dccc; margin: 0 0 16px; }
