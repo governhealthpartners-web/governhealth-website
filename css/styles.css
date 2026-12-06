@@ -1825,7 +1825,7 @@ html[dir="ltr"] .photo-hero-shade {
   position: relative;
   z-index: 2;
   flex: none;
-  width: max(132px, min(320px, 46vw, calc(100svh - 500px)));
+  width: max(88px, min(148px, 18vw));
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
