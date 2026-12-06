@@ -273,11 +273,52 @@ p:last-child { margin-bottom: 0; }
 
 .header-tools { display: flex; align-items: center; gap: 8px; }
 
-.header-social {
+.header-social { display: none; }
+.footer-social {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
 }
+.footer-social .header-social-link { color: #fbf7f1; border-color: rgba(251,247,241,.3); background: transparent; }
+.nav-group { position: relative; }
+.nav-group summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 7px 8px;
+  border-radius: 999px;
+  color: var(--green-950);
+}
+.nav-group summary::-webkit-details-marker { display: none; }
+.nav-group[open] summary,
+.nav-group summary:hover { background: var(--beige-200); }
+.nav-menu {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  min-width: 200px;
+  display: grid;
+  padding: 6px;
+  background: var(--beige-50);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.thread-seal { width: max(88px, min(148px, 18vw)); }
+.thread-hero { min-height: 0; padding: 36px 0 28px; }
+.thread-hero .brand-line {
+  margin: 0;
+  color: var(--bronze-700);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.course-facts { list-style: none; margin: 10px 0 12px; padding: 0; display: grid; gap: 4px; }
+.course-facts li { display: flex; flex-wrap: wrap; gap: 6px; color: var(--muted); font-size: 0.92rem; }
+.course-facts span { font-weight: 700; color: var(--espresso); }
+.course-facts b { font-weight: 600; }
 
 .header-social-link {
   display: inline-flex;
@@ -1826,7 +1867,8 @@ html[dir="ltr"] .photo-hero-shade {
 }
 .thread-hero .actions { justify-content: center; margin-top: 8px; }
 @media (max-width: 700px) {
-  .thread-hero { min-height: calc(100svh - 108px); padding-bottom: 88px; }
-  .thread-seal { width: max(148px, min(210px, 58vw, calc(100svh - 520px))); }
-  .thread-stack { gap: 16px; }
+  .thread-hero { min-height: 0; padding: 28px 0 96px; }
+  .thread-seal { width: 104px; }
+  .thread-stack { gap: 14px; }
+  .nav-menu { position: static; box-shadow: none; border: 0; background: transparent; padding: 0 0 0 8px; }
 }
